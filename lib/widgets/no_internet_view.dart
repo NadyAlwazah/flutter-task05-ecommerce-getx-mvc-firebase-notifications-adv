@@ -59,11 +59,11 @@ class NoInternetView extends StatelessWidget {
               textAlign: TextAlign.center,
               style: Styles.textStyle17W900Lato.copyWith(
                 fontSize: 13.sp,
-                color: AppColors.secondText.withOpacity(0.6),
+                color: AppColors.secondText.withValues(alpha: 0.6),
               ),
             ),
 
-            AppGap.h28,
+            AppGap.h(28),
 
             SizedBox(
               width: double.infinity,

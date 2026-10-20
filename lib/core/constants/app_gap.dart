@@ -4,17 +4,20 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class AppGap {
   AppGap._();
 
+  static Widget h(double value) => SizedBox(height: value.h);
+  static Widget w(double value) => SizedBox(width: value.w);
+
   // Vertical
-  static Widget get h4 => SizedBox(height: 4.h);
-  static Widget get h8 => SizedBox(height: 8.h);
-  static Widget get h12 => SizedBox(height: 12.h);
-  static Widget get h16 => SizedBox(height: 16.h);
-  static Widget get h24 => SizedBox(height: 24.h);
-  static Widget get h28 => SizedBox(height: 28.h);
-  static Widget get h32 => SizedBox(height: 32.h);
+  static Widget get h4 => h(4);
+  static Widget get h8 => h(8);
+  static Widget get h12 => h(12);
+  static Widget get h13 => h(13);
+  static Widget get h16 => h(16);
+  static Widget get h24 => h(24);
+  static Widget get h32 => h(32);
 
   // Horizontal
-  static Widget get w4 => SizedBox(width: 4.w);
-  static Widget get w8 => SizedBox(width: 8.w);
-  static Widget get w16 => SizedBox(width: 16.w);
+  static Widget get w4 => w(4);
+  static Widget get w8 => w(8);
+  static Widget get w16 => w(16);
 }
