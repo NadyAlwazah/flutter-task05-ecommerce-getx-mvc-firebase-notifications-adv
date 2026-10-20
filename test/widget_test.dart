@@ -13,7 +13,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/mai
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const EcommerceApp());
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);
