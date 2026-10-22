@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+
+# Firebase Admin SDK
+lib/core/constants/firebase_service_account.dart

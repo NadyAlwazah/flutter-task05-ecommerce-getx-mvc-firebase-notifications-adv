@@ -1,11 +1,31 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/bindings/initialized_binding.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_pages.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_service.dart';
 import 'package:get/get.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await InitializeBinding.init();
+  // InitializeBinding().dependencies();
+  // Get.find<StorageService>().clear();
+  //!
+  try {
+    await Get.find<NotificationService>().initialize(
+      onToken: (token) async {
+        await Get.find<NotificationManager>().compareToken(
+          generatedFcmToken: token,
+        );
+      },
+    );
+  } catch (e) {
+    log('Notification init failed: $e');
+  }
   runApp(const EcommerceApp());
 }
 
@@ -20,7 +40,8 @@ class EcommerceApp extends StatelessWidget {
       splitScreenMode: true,
       builder: (context, child) => GetMaterialApp(
         debugShowCheckedModeBanner: false,
-        initialRoute: AppRoutes.kSplash,
+        initialBinding: InitializeBinding(),
+        initialRoute: AppRoutes.kLogin,
         getPages: AppPages.getPages,
       ),
     );

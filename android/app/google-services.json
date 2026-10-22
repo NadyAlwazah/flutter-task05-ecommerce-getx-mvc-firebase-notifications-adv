@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "82750613359",
+    "project_id": "ecommerce-getx-mvc-fcm-adv",
+    "storage_bucket": "ecommerce-getx-mvc-fcm-adv.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:82750613359:android:42e06ea4197edb44eaea9a",
+        "android_client_info": {
+          "package_name": "com.example.flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDTppCaTKXVI2L2QsZtTUpHQLCwOj0GoU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

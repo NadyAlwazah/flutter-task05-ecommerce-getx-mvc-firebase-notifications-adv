@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_colors.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_size.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/styles.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_loader.dart';
 
@@ -40,7 +41,7 @@ class CustomButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: backgroundColor,
         shadowColor: Colors.transparent,
-        minimumSize: Size(double.infinity, 54.h),
+        minimumSize: Size(double.infinity, AppSize.buttonHeight),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radius ?? 8.r),
           side: withSide ? BorderSide(color: borderColor) : BorderSide.none,

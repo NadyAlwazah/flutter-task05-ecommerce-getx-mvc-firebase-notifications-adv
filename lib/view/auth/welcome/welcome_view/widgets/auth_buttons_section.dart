@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_gap.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_size.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/welcome/welcome_view/widgets/or_divider.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/custom_button.dart';
@@ -20,9 +20,9 @@ class AuthButtonsSection extends StatelessWidget {
     return Column(
       children: [
         CustomButton(
-          text: AppStrings.login,
+          text: AppStrings.login.toUpperCase(),
           onPressed: onLoginPressed,
-          radius: 56.r,
+          radius: AppSize.radius56,
           backgroundColor: Colors.transparent,
           withSide: true,
         ),
@@ -36,7 +36,7 @@ class AuthButtonsSection extends StatelessWidget {
         CustomButton(
           text: AppStrings.register,
           onPressed: onRegisterPressed,
-          radius: 56.r,
+          radius: AppSize.radius56,
 
           textColor: Colors.white,
         ),

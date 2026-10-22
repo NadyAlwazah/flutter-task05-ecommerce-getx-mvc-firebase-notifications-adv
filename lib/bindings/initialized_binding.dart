@@ -1,0 +1,36 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/storage_service.dart';
+import 'package:get/get.dart';
+
+class InitializeBinding extends Bindings {
+  @override
+  void dependencies() {
+    // ما تحتاجه الشاشات
+  }
+
+  static Future<void> init() async {
+    // ما يحتاجه ال main
+    await Firebase.initializeApp();
+    await Get.putAsync(() => StorageService().init(), permanent: true);
+
+    Get.put(AuthService(), permanent: true);
+    Get.put(FirestoreServices(), permanent: true);
+
+    Get.put(
+      NotificationManager(
+        storageService: Get.find<StorageService>(),
+        authService: Get.find<AuthService>(),
+        firestoreServices: Get.find<FirestoreServices>(),
+      ),
+      permanent: true,
+    );
+
+    Get.put(NotificationService(), permanent: true);
+    Get.put(NotificationSenderServices(), permanent: true);
+  }
+}

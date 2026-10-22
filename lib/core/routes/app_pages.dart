@@ -1,9 +1,47 @@
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/login/login_controller/login_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/login/login_view/login_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/signup_controller/signup_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/signup_view/signup_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/splash/splash_controller/splash_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/splash/splash_view/splash_view.dart';
 import 'package:get/get.dart';
 
 class AppPages {
   static final List<GetPage<dynamic>> getPages = [
-    GetPage(name: AppRoutes.kSplash, page: () => const SplashView()),
+    GetPage(
+      name: AppRoutes.kSplash,
+      page: () => const SplashView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(
+          () => SplashController(authService: Get.find<AuthService>()),
+        );
+      }),
+    ),
+
+    GetPage(
+      name: AppRoutes.kSignup,
+      page: () => const SignupView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(
+          () => SignupController(
+            authService: Get.find<AuthService>(),
+            firestore: Get.find<FirestoreServices>(),
+          ),
+        );
+      }),
+    ),
+
+    GetPage(
+      name: AppRoutes.kLogin,
+      page: () => const LoginView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(
+          () => LoginController(authService: Get.find<AuthService>()),
+        );
+      }),
+    ),
   ];
 }
