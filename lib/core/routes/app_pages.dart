@@ -8,6 +8,8 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/vie
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/login/login_view/login_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/signup_controller/signup_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/signup_view/signup_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_controller/product_details_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_view/details_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/home_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/splash/splash_controller/splash_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/splash/splash_view/splash_view.dart';
@@ -63,6 +65,14 @@ class AppPages {
             firestoreServices: Get.find<FirestoreServices>(),
           ),
         );
+      }),
+    ),
+
+    GetPage(
+      name: AppRoutes.kDetails,
+      page: () => DetailsView(productModel: Get.arguments),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<ProductDetailsController>(() => ProductDetailsController());
       }),
     ),
   ];

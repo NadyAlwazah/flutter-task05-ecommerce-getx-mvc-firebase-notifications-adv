@@ -83,7 +83,7 @@ class ProductCard extends StatelessWidget {
             ),
           ),
 
-          AppGap.h(18),
+          AppGap.h18,
 
           Center(
             child: Text(

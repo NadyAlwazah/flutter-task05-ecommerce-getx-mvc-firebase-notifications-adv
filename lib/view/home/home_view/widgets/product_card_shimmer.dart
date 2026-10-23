@@ -34,7 +34,7 @@ class ProductCardShimmer extends StatelessWidget {
             ),
           ),
 
-          AppGap.h(18),
+          AppGap.h18,
 
           /// مكان العنوان
           Center(

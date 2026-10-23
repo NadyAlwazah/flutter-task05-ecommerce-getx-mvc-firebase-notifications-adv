@@ -12,6 +12,7 @@ class AppSize {
   static double get s32 => 32.w;
 
   // Icons
+  static double get icon14 => 14.r;
   static double get icon18 => 18.r;
   static double get icon24 => 24.r;
 

@@ -88,4 +88,10 @@ class AppStrings {
   /// Add product
   static const String addProduct = "Add Product";
   static const String addProductSuccess = 'Product added successfully';
+
+  /// Details
+  static const String selectSize = 'SELECT SIZE';
+  static const String detail = 'detail';
+  static const String less = ' less';
+  static const String addToCart = "ADD TO CART";
 }
