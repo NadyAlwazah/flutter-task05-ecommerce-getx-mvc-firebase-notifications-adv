@@ -8,6 +8,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/styles.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/widgets/icon_with_badge.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/custom_svg_icon.dart';
 import 'package:get/get.dart';
@@ -43,24 +44,18 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
             AppGap.w24,
 
-            // GetBuilder<CartController>(
-            //   builder: (controller) {
-            //     return IconWithBadge(
-            //       count: controller.totalItemsCount,
-            //       child: CustomSvgIcon(
-            //         onTap: () => Get.toNamed(AppRoutes.kCart),
-            //         asset: AppIcons.cartSvg,
-            //         width: 24.r,
-            //         height: 24.r,
-            //       ),
-            //     );
-            //   },
-            // ),
-            CustomSvgIcon(
-              onTap: () => Get.toNamed(AppRoutes.kCart),
-              asset: AppIcons.cartSvg,
-              width: AppSize.icon24,
-              height: AppSize.icon24,
+            GetBuilder<CartController>(
+              builder: (controller) {
+                return IconWithBadge(
+                  count: controller.totalItemsCount,
+                  child: CustomSvgIcon(
+                    onTap: () => Get.toNamed(AppRoutes.kCart),
+                    asset: AppIcons.cartSvg,
+                    width: AppSize.icon24,
+                    height: AppSize.icon24,
+                  ),
+                );
+              },
             ),
 
             AppGap.w24,

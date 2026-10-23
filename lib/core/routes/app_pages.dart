@@ -8,6 +8,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/vie
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/login/login_view/login_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/signup_controller/signup_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/signup_view/signup_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_view/cart_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_controller/product_details_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_view/details_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/home_view.dart';
@@ -75,5 +76,7 @@ class AppPages {
         Get.lazyPut<ProductDetailsController>(() => ProductDetailsController());
       }),
     ),
+
+    GetPage(name: AppRoutes.kCart, page: () => const CartView()),
   ];
 }

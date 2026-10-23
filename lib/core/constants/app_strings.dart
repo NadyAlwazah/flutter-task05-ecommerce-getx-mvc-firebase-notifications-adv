@@ -94,4 +94,27 @@ class AppStrings {
   static const String detail = 'detail';
   static const String less = ' less';
   static const String addToCart = "ADD TO CART";
+
+  /// Cart
+  static const String myCart = "My Cart";
+  static const String goToCheckout = 'GO TO CHECKOUT';
+  static const String cartEmptyTitle = 'Your Cart Is Empty';
+  static const String cartEmptySubtitle =
+      'Add products to your cart to see them here.';
+
+  static const String productAddedToCart = 'Product added to cart';
+  static const String productRemovedFromCart = 'Product removed from cart';
+  static const String failedToRemoveProduct = 'Failed to remove product';
+  static const String cartCleared = 'Cart cleared';
+  static const String failedToClearCart = 'Failed to clear cart';
+
+  /// Checkout
+  static const String checkout = "Checkout";
+  static const String delivery = "Delivery";
+  static const String selectMethod = "Select Method";
+  static const String payment = "Payment";
+  static const String placeOrder = 'PLACE ORDER';
+  static const String totalCost = 'Total Cost';
+  static const String agreeToTermsAndConditions =
+      'By placing an order you agree to our\nTerms And Conditions';
 }

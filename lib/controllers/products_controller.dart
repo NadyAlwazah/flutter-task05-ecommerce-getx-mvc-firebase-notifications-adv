@@ -5,6 +5,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/mixins/status_mixin.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/product_model.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:get/get.dart';
 
@@ -47,9 +48,11 @@ class ProductsController extends GetxController with StatusMixin {
         allProducts = productsData;
 
         _applyFilter();
-        // if (Get.isRegistered<CartController>()) {
-        // Get.find<CartController>().pruneInvalidItems();
-        // }
+        //!
+        if (Get.isRegistered<CartController>()) {
+          Get.find<CartController>().pruneInvalidItems();
+        }
+
         changeStatus(StatusClass.success);
       },
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_size.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/styles.dart';
 
 class DrawerItem extends StatelessWidget {
@@ -36,7 +37,7 @@ class DrawerItem extends StatelessWidget {
                 BlendMode.srcIn,
               ),
             )
-          : Icon(icon, color: Colors.white, size: 22.r),
+          : Icon(icon, color: Colors.white, size: AppSize.icon22),
       title: Text(
         title,
         style: Styles.textStyle14W900Lato.copyWith(color: Colors.white),
