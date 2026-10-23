@@ -20,4 +20,5 @@ class AppGap {
   static Widget get w4 => w(4);
   static Widget get w8 => w(8);
   static Widget get w16 => w(16);
+  static Widget get w24 => w(24);
 }

@@ -1,93 +1,189 @@
 import 'dart:developer';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dartz/dartz.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/failure.dart';
+
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/extensions/firebase_exception_extension.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/helpful_function/check_internet.dart';
 import 'package:get/get.dart';
 
 class FirestoreServices extends GetxService {
   FirebaseFirestore get firestore => FirebaseFirestore.instance;
 
   /// Add & Update Data
-  Future<void> setData({
+  Future<Either<Failure, Unit>> setData({
     required String path,
     required Map<String, dynamic> data,
   }) async {
-    final reference = firestore.doc(path);
+    try {
+      log('SET: $path');
+      log(data.toString());
+      if (!await checkInternet()) {
+        return const Left(NoInternetFailure());
+      }
 
-    log('SET: $path');
-    log(data.toString());
+      await firestore.doc(path).set(data, SetOptions(merge: true));
 
-    await reference.set(data, SetOptions(merge: true));
+      return const Right(unit);
+    } on FirebaseException catch (e) {
+      log(e.toString());
+      return Left(e.toFailure());
+    } catch (e) {
+      log(e.toString());
+      return Left(UnknownFailure(message: e.toString()));
+    }
   }
 
   /// Get Single Document
-  Future<T> getDocument<T>({
+  Future<Either<Failure, T>> getDocument<T>({
     required String path,
     required T Function(Map<String, dynamic> data, String documentId) builder,
   }) async {
-    final reference = firestore.doc(path);
-    final snapshot = await reference.get();
+    try {
+      if (!await checkInternet()) {
+        return const Left(NoInternetFailure());
+      }
 
-    return builder(snapshot.data() as Map<String, dynamic>, snapshot.id);
+      final snapshot = await firestore.doc(path).get();
+      final data = snapshot.data();
+
+      if (!snapshot.exists || data == null) {
+        return const Left(NoDataFailure());
+      }
+
+      return Right(builder(data, snapshot.id));
+    } on FirebaseException catch (e) {
+      log(e.toString());
+      return Left(e.toFailure());
+    } catch (e) {
+      log(e.toString());
+      return Left(UnknownFailure(message: e.toString()));
+    }
   }
 
   /// Get Single Document If Exists
-  Future<T?> tryGetDocument<T>({
+  /// Right(null) = المستند غير موجود (ليس خطأ).
+  Future<Either<Failure, T?>> tryGetDocument<T>({
     required String path,
     required T Function(Map<String, dynamic> data, String documentId) builder,
   }) async {
-    final reference = firestore.doc(path);
-    final snapshot = await reference.get();
+    try {
+      if (!await checkInternet()) {
+        return const Left(NoInternetFailure());
+      }
 
-    if (!snapshot.exists || snapshot.data() == null) {
-      return null;
+      final snapshot = await firestore.doc(path).get();
+      final data = snapshot.data();
+
+      if (!snapshot.exists || data == null) {
+        return Right<Failure, T?>(null);
+      }
+
+      return Right<Failure, T?>(builder(data, snapshot.id));
+    } on FirebaseException catch (e) {
+      log(e.toString());
+      return Left(e.toFailure());
+    } catch (e) {
+      log(e.toString());
+      return Left(UnknownFailure(message: e.toString()));
     }
-
-    return builder(snapshot.data()!, snapshot.id);
   }
 
   /// Collection Stream
-  Stream<List<T>> collectionStream<T>({
+  Stream<Either<Failure, List<T>>> collectionStream<T>({
     required String path,
     required T Function(Map<String, dynamic> data, String documentId) builder,
-  }) {
-    final query = firestore.collection(path);
+  }) async* {
+    try {
+      if (!await checkInternet()) {
+        yield const Left(NoInternetFailure());
+      }
 
-    return query.snapshots().map(
-      (snapshot) =>
+      await for (final snapshot in firestore.collection(path).snapshots()) {
+        yield Right(
           snapshot.docs.map((doc) => builder(doc.data(), doc.id)).toList(),
-    );
+        );
+      }
+    } on FirebaseException catch (e) {
+      log(e.toString());
+      yield Left(e.toFailure());
+    } catch (e) {
+      log(e.toString());
+      yield Left(UnknownFailure(message: e.toString()));
+    }
   }
 
   /// Delete Data
-  Future<void> deleteData({required String path}) async {
-    final reference = firestore.doc(path);
+  Future<Either<Failure, Unit>> deleteData({required String path}) async {
+    try {
+      log('DELETE: $path');
 
-    log('DELETE: $path');
+      if (!await checkInternet()) {
+        return const Left(NoInternetFailure());
+      }
 
-    await reference.delete();
+      await firestore.doc(path).delete();
+
+      return const Right(unit);
+    } on FirebaseException catch (e) {
+      log(e.toString());
+      return Left(e.toFailure());
+    } catch (e) {
+      log(e.toString());
+      return Left(UnknownFailure(message: e.toString()));
+    }
   }
 
   /// One Time Request For Collection
-  Future<List<T>> getCollection<T>({
+  Future<Either<Failure, List<T>>> getCollection<T>({
     required String path,
     required T Function(Map<String, dynamic> data, String documentId) builder,
   }) async {
-    final query = firestore.collection(path);
-    final snapshot = await query.get();
+    try {
+      if (!await checkInternet()) {
+        return const Left(NoInternetFailure());
+      }
 
-    return snapshot.docs.map((doc) => builder(doc.data(), doc.id)).toList();
+      final snapshot = await firestore.collection(path).get();
+
+      return Right(
+        snapshot.docs.map((doc) => builder(doc.data(), doc.id)).toList(),
+      );
+    } on FirebaseException catch (e) {
+      log(e.toString());
+      return Left(e.toFailure());
+    } catch (e) {
+      log(e.toString());
+      return Left(UnknownFailure(message: e.toString()));
+    }
   }
 
   /// Single Document Stream
-  Stream<T> documentStream<T>({
+  Stream<Either<Failure, T>> documentStream<T>({
     required String path,
     required T Function(Map<String, dynamic> data, String documentId) builder,
-  }) {
-    final reference = firestore.doc(path);
+  }) async* {
+    try {
+      if (!await checkInternet()) {
+        yield const Left(NoInternetFailure());
+      }
 
-    return reference.snapshots().map(
-      (snapshot) =>
-          builder(snapshot.data() as Map<String, dynamic>, snapshot.id),
-    );
+      await for (final snapshot in firestore.doc(path).snapshots()) {
+        final data = snapshot.data();
+
+        if (!snapshot.exists || data == null) {
+          yield const Left(NoDataFailure());
+        } else {
+          yield Right(builder(data, snapshot.id));
+        }
+      }
+    } on FirebaseException catch (e) {
+      log(e.toString());
+      yield Left(e.toFailure());
+    } catch (e) {
+      log(e.toString());
+      yield Left(UnknownFailure(message: e.toString()));
+    }
   }
 }

@@ -1,10 +1,14 @@
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/bindings/home_binding.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_product/add_product_controller/add_product_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_product/add_product_view/add_product_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/login/login_controller/login_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/login/login_view/login_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/signup_controller/signup_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/signup_view/signup_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/home_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/splash/splash_controller/splash_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/splash/splash_view/splash_view.dart';
 import 'package:get/get.dart';
@@ -40,6 +44,24 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(
           () => LoginController(authService: Get.find<AuthService>()),
+        );
+      }),
+    ),
+
+    GetPage(
+      name: AppRoutes.kHome,
+      page: () => HomeView(),
+      binding: HomeBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.kAddProduct,
+      page: () => const AddProductView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<AddProductController>(
+          () => AddProductController(
+            firestoreServices: Get.find<FirestoreServices>(),
+          ),
         );
       }),
     ),

@@ -38,13 +38,54 @@ class AppStrings {
 
   static const String createAccount = 'Create an Account';
 
-  // Labels
+  /// Labels
   static const String yourName = 'Your Name';
   static const String emailAddress = 'Email Address';
   static const String password = 'Password';
+  static const String productTitle = "Product Title";
+  static const String description = "Description";
+  static const String price = "Price";
+  static const String imageUrl = "Image Url";
 
-  // Hints
+  /// Hints
   static const String hintFullName = 'Your Full Name';
   static const String hintEmail = 'xyz@gmail.com';
   static const String hintPassword = 'Enter your password';
+  static const String hintProductTitle = "Enter product title";
+  static const String hintDescription = "Enter description";
+  static const String hintPrice = "Enter price";
+  static const String hintImageUrl = "Enter image url";
+
+  /// Home
+  static const String filterAndSort = 'FILTER & SORT';
+  static const String allCategory = 'All';
+
+  static const noInternetConnection = 'No Internet Connection';
+  static const noDataAvailable = 'No Data Available';
+  static const serverError = 'Server Error';
+  static const noProductsInCategory = 'No products in this category';
+
+  static const deleteProduct = 'Delete Product';
+  static const deleteProductConfirmation =
+      'Are you sure you want to delete this product?';
+
+  static const cancel = 'Cancel';
+  static const delete = 'Delete';
+  static const somethingWentWrong = 'Something went wrong';
+  static const usd = ' USD';
+
+  /// Drawer
+  static const String orders = 'Orders';
+  static const String wishlist = 'Wishlist';
+  static const String deliveryAddress = 'Delivery Address';
+  static const String paymentMethods = 'Payment Methods';
+  static const String promoCard = 'Promo Card';
+  static const String notifications = 'Notifications';
+  static const String help = 'Help';
+  static const String about = 'About';
+  static const String logOut = 'Log Out';
+
+  /// Add product
+  static const String addProduct = "Add Product";
+  static const String addProductSuccess = 'Product added successfully';
 }

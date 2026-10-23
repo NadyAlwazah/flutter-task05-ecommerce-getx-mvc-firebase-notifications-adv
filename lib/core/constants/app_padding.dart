@@ -11,5 +11,6 @@ class AppPadding {
   static EdgeInsets get h12 => EdgeInsets.symmetric(horizontal: 12.w);
   static EdgeInsets get h45 => EdgeInsets.symmetric(horizontal: 45.w);
   static EdgeInsets get h30 => EdgeInsets.symmetric(horizontal: 30.w);
+  static EdgeInsets get v8 => EdgeInsets.symmetric(vertical: 8.h);
   // static EdgeInsets get v16 => EdgeInsets.symmetric(vertical: 16.h);
 }

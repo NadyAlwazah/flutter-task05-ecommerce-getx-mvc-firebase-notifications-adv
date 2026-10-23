@@ -1,25 +1,23 @@
 import 'dart:developer';
 
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/status_class.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/validators.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_keys.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/mixins/status_mixin.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/storage_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:get/get.dart';
 
-import '../../../../core/classes/status_class.dart';
-import '../../../../core/classes/validators.dart';
-import '../../../../core/extensions/firebase_auth_exception_extension.dart';
-import '../../../../core/routes/app_routes.dart';
-import '../../../../core/services/auth_service.dart';
-
 class LoginController extends GetxController with StatusMixin {
   final AuthService _authService;
 
-  LoginController({required this._authService});
+  LoginController({required AuthService authService})
+    : _authService = authService;
 
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -52,46 +50,46 @@ class LoginController extends GetxController with StatusMixin {
 
     if (!formKey.currentState!.validate()) return;
 
-    try {
-      changeStatus(StatusClass.isLoading);
+    changeStatus(StatusClass.isLoading);
 
-      await _authService.signIn(
-        email: emailController.text.trim(),
-        password: passwordController.text.trim(),
-      );
+    final result = await _authService.signIn(
+      email: emailController.text.trim(),
+      password: passwordController.text.trim(),
+    );
 
-      //!
-      // await Get.find<NotificationManager>().syncTokenToFirestore();
-      // ارفع التوكن للمستخدم الذي سجّل دخوله للتو
-      await Get.find<NotificationManager>().uploadTokenIfLoggedIn();
+    await result.fold(
+      (failure) async {
+        changeStatus(StatusClass.getAnotherError(message: failure.message));
 
-      final token = Get.find<StorageService>().read<String>(AppKeys.kFcmToken);
+        AppSnackbar.error(failure.message);
 
-      log("Token $token");
-      if (token != null && token.isNotEmpty) {
-        await Get.find<NotificationSenderServices>()
-            .sendNotificationToSelectedToken(
-              fcToken: token,
-              title: 'Welcome 👋',
-              body: 'Login completed successfully',
-            );
-      }
+        log(failure.message);
+      },
+      (_) async {
+        //!
+        // await Get.find<NotificationManager>().syncTokenToFirestore();
+        // ارفع التوكن للمستخدم الذي سجّل دخوله للتو
+        await Get.find<NotificationManager>().uploadTokenIfLoggedIn();
 
-      changeStatus(StatusClass.success);
+        final token = Get.find<StorageService>().read<String>(
+          AppKeys.kFcmToken,
+        );
 
-      Get.offAllNamed(AppRoutes.kHome);
-    } on FirebaseAuthException catch (e) {
-      changeStatus(e.toStatusClass());
+        log('Token: $token');
 
-      AppSnackbar.error(status.message ?? 'Login Failed');
+        if (token != null && token.isNotEmpty) {
+          await Get.find<NotificationSenderServices>()
+              .sendNotificationToSelectedToken(
+                fcToken: token,
+                title: 'Welcome 👋',
+                body: 'Login completed successfully',
+              );
+        }
 
-      log(e.toString());
-    } catch (e) {
-      changeStatus(StatusClass.getAnotherError(message: e.toString()));
+        changeStatus(StatusClass.success);
 
-      AppSnackbar.error(status.message ?? 'Something went wrong');
-
-      log(e.toString());
-    }
+        Get.offAllNamed(AppRoutes.kHome);
+      },
+    );
   }
 }

@@ -17,6 +17,8 @@ class AppSize {
 
   // Radius
   static double get radius15 => 15.r;
+  static double get radius30 => 30.r;
+  static double get radius32 => 32.r;
   static double get radius56 => 56.r;
 
   // Components
