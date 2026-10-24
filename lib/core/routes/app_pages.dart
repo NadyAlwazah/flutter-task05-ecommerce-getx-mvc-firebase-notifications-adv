@@ -2,6 +2,8 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/bin
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_card/add_card_controller/add_card_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_card/add_card_view/add_card_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_product/add_product_controller/add_product_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_product/add_product_view/add_product_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/login/login_controller/login_controller.dart';
@@ -12,6 +14,8 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/vie
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_controller/product_details_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_view/details_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/home_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/order_status/order_failed_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/order_status/order_success_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/splash/splash_controller/splash_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/splash/splash_view/splash_view.dart';
 import 'package:get/get.dart';
@@ -78,5 +82,17 @@ class AppPages {
     ),
 
     GetPage(name: AppRoutes.kCart, page: () => const CartView()),
+
+    GetPage(
+      name: AppRoutes.kAddCard,
+      page: () => const AddCardView(),
+      binding: BindingsBuilder(() => Get.lazyPut(() => AddCardController())),
+    ),
+
+    GetPage(
+      name: AppRoutes.kOrderSuccess,
+      page: () => const OrderSuccessView(),
+    ),
+    GetPage(name: AppRoutes.kOrderFailed, page: () => const OrderFailedView()),
   ];
 }

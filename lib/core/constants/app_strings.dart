@@ -117,4 +117,34 @@ class AppStrings {
   static const String totalCost = 'Total Cost';
   static const String agreeToTermsAndConditions =
       'By placing an order you agree to our\nTerms And Conditions';
+
+  static const String pickDiscount = "Pick discount";
+
+  /// Add Card
+  static const String creditDebitCard = 'Credit / Debit card';
+  static const String cvc = 'CVC';
+  static const String expiryDate = 'Expiry date';
+  static const String cardNumber = 'Card number';
+  static const String nameOnCard = 'Name on card';
+  static const String useThisCard = 'USE THIS CARD';
+
+  static const String demoCvc = '474';
+  static const String demoExpiryDate = '07/21';
+  static const String demoCardNumber = '5757 4747 5757 4747';
+  static const String demoCardHolderName = 'Varat Singh Sharma';
+
+  /// Order Status
+  static const String orderFailedTitle = 'Oh Snap! Order Failed';
+  static const String orderFailedMessage =
+      'Looks like something went wrong\nwhile processing your request.';
+  static const String retry = 'PLEASE TRY AGAIN';
+
+  static const String backToHome = 'Back to home';
+
+  static const String orderPlacedTitle =
+      'Congrats! Your Order has\nbeen placed';
+  static const String orderPlacedMessage =
+      "Your items has been placed and is on\nit's way to being processed";
+
+  static const String continueShopping = 'CONTINUE SHOPPING';
 }

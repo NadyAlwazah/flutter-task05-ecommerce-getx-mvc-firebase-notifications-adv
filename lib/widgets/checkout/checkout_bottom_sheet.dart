@@ -64,8 +64,8 @@ class CheckoutBottomSheet extends StatelessWidget {
                   Divider(height: 40.h),
 
                   const CheckoutInfoRow(
-                    title: "Promo Code",
-                    value: "Pick discount",
+                    title: AppStrings.promoCard,
+                    value: AppStrings.pickDiscount,
                   ),
 
                   Divider(height: 40.h),
@@ -89,7 +89,9 @@ class CheckoutBottomSheet extends StatelessWidget {
                   AppGap.h(35),
 
                   CheckoutPlaceOrderButton(
-                    onPressed: () => Get.toNamed(AppRoutes.kOrderSuccess),
+                    onPressed: () {
+                      Get.toNamed(AppRoutes.kOrderSuccess);
+                    },
                   ),
                 ],
               ),

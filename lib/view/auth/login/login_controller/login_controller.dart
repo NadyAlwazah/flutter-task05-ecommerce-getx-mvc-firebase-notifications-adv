@@ -14,10 +14,9 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/wid
 import 'package:get/get.dart';
 
 class LoginController extends GetxController with StatusMixin {
-  final AuthService _authService;
+  final AuthService authService;
 
-  LoginController({required AuthService authService})
-    : _authService = authService;
+  LoginController({required this.authService});
 
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -52,7 +51,7 @@ class LoginController extends GetxController with StatusMixin {
 
     changeStatus(StatusClass.isLoading);
 
-    final result = await _authService.signIn(
+    final result = await authService.signIn(
       email: emailController.text.trim(),
       password: passwordController.text.trim(),
     );
