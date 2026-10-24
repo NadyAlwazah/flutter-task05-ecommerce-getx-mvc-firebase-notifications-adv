@@ -55,6 +55,7 @@ class AppStrings {
   static const String hintDescription = "Enter description";
   static const String hintPrice = "Enter price";
   static const String hintImageUrl = "Enter image url";
+  static const String hintSearch = "Search";
 
   /// Home
   static const String filterAndSort = 'FILTER & SORT';
@@ -147,4 +148,18 @@ class AppStrings {
       "Your items has been placed and is on\nit's way to being processed";
 
   static const String continueShopping = 'CONTINUE SHOPPING';
+
+  /// Search
+  static const String findProducts = "Find Products";
+  static const String searchForProducts = 'Search for products';
+  static String itemsFound(int count, String query) =>
+      '$count Items found for "$query"';
+  static const String unknownError = 'Unknown Error';
+
+  /// Favorite
+  static const String favorite = "Favorite";
+  static const String addAllToCart = "ADD ALL TO CART";
+  static const String noFavoriteProductsYet = 'No Favorite Products Yet';
+  static const String addProductsToFavoritesMessage =
+      'Add products to your favorites to see them here.';
 }

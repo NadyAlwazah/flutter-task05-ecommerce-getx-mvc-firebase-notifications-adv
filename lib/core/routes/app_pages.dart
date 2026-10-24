@@ -16,6 +16,8 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/vie
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/home_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/order_status/order_failed_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/order_status/order_success_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/search/search_controller/product_search_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/search/search_view/search_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/splash/splash_controller/splash_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/splash/splash_view/splash_view.dart';
 import 'package:get/get.dart';
@@ -70,6 +72,25 @@ class AppPages {
             firestoreServices: Get.find<FirestoreServices>(),
           ),
         );
+      }),
+    ),
+
+    // GetPage(
+    //   name: AppRoutes.kSearch,
+    //   page: () => const SearchView(),
+    //   binding: BindingsBuilder(() {
+    //     Get.lazyPut<ProductSearchController>(
+    //       () => ProductSearchController(
+    //         firestoreServices: Get.find<FirestoreServices>(),
+    //       ),
+    //     );
+    //   }),
+    // ),
+    GetPage(
+      name: AppRoutes.kSearch,
+      page: () => const SearchView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<ProductSearchController>(() => ProductSearchController());
       }),
     ),
 
