@@ -58,13 +58,24 @@ class ProductCard extends StatelessWidget {
                   right: 19,
                   child: GetBuilder<FavoritesController>(
                     builder: (controller) {
+                      if (!controller.isFavoritesLoaded) {
+                        return AppLoader(color: Colors.red, radius: 12.r);
+                      }
+
                       final isFavorite = controller.isFavorite(productModel.id);
 
+                      final isLoading =
+                          controller.loadingFavoriteId == productModel.id;
+
                       return InkWell(
-                        onTap: () {
-                          controller.toggleFavorite(productModel.id);
-                        },
-                        child: isFavorite
+                        onTap: isLoading
+                            ? null
+                            : () {
+                                controller.toggleFavorite(productModel.id);
+                              },
+                        child: isLoading
+                            ? AppLoader(color: Colors.red, radius: 12.r)
+                            : isFavorite
                             ? CustomSvgIcon(
                                 asset: AppIcons.favoriteRedSvg,
                                 width: 21.r,

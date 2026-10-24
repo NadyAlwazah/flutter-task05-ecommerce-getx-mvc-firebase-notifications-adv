@@ -1,50 +1,121 @@
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/status_class.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/extensions/failure_extension.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/mixins/status_mixin.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/datasources/favorites_local_data_source.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/firestore_paths.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:get/get.dart';
 
 class FavoritesController extends GetxController with StatusMixin {
-  FavoritesController({required this.localDataSource});
+  final FirestoreServices firestoreServices;
+  final AuthService authService;
 
-  final FavoritesLocalDataSource localDataSource;
+  FavoritesController({
+    required this.firestoreServices,
+    required this.authService,
+  });
 
   final Set<String> favoriteIds = {};
 
+  String? loadingFavoriteId;
+  bool isFavoritesLoaded = false;
+
   @override
   void onInit() {
-    loadFavorites();
     super.onInit();
+    loadFavorites();
   }
 
   Future<void> loadFavorites() async {
-    try {
-      changeStatus(StatusClass.isLoading);
+    changeStatus(StatusClass.isLoading);
 
-      final ids = await localDataSource.loadFavorites();
+    isFavoritesLoaded = false;
 
-      favoriteIds
-        ..clear()
-        ..addAll(ids);
+    final uid = authService.currentUser?.uid;
 
-      changeStatus(StatusClass.success);
-    } catch (e) {
-      changeStatus(StatusClass.getAnotherError(message: e.toString()));
+    if (uid == null) {
+      changeStatus(
+        StatusClass.getAnotherError(message: 'User not authenticated'),
+      );
+      return;
     }
+
+    final result = await firestoreServices.getCollection<String>(
+      path: FirestorePaths.favorites(uid),
+      builder: (_, documentId) => documentId,
+    );
+
+    result.fold(
+      (failure) {
+        changeStatus(failure.toStatusClass());
+
+        isFavoritesLoaded = true;
+        update();
+      },
+      (ids) {
+        favoriteIds
+          ..clear()
+          ..addAll(ids);
+
+        isFavoritesLoaded = true;
+
+        changeStatus(StatusClass.success);
+      },
+    );
   }
 
   Future<void> toggleFavorite(String productId) async {
-    try {
-      if (favoriteIds.contains(productId)) {
-        favoriteIds.remove(productId);
-      } else {
-        favoriteIds.add(productId);
-      }
+    final uid = authService.currentUser?.uid;
 
-      await localDataSource.saveFavorites(favoriteIds.toList());
+    if (uid == null) {
+      changeStatus(
+        StatusClass.getAnotherError(message: 'User not authenticated'),
+      );
+      return;
+    }
 
-      changeStatus(StatusClass.success);
-    } catch (e) {
-      changeStatus(StatusClass.getAnotherError(message: e.toString()));
+    loadingFavoriteId = productId;
+    update();
+
+    if (favoriteIds.contains(productId)) {
+      final result = await firestoreServices.deleteData(
+        path: FirestorePaths.favorite(uid, productId),
+      );
+
+      result.fold(
+        (failure) {
+          loadingFavoriteId = null;
+
+          changeStatus(failure.toStatusClass());
+        },
+        (_) {
+          favoriteIds.remove(productId);
+
+          loadingFavoriteId = null;
+
+          update();
+        },
+      );
+    } else {
+      final result = await firestoreServices.setData(
+        path: FirestorePaths.favorite(uid, productId),
+        data: {'productId': productId},
+      );
+
+      result.fold(
+        (failure) {
+          loadingFavoriteId = null;
+
+          changeStatus(failure.toStatusClass());
+        },
+        (_) {
+          favoriteIds.add(productId);
+
+          loadingFavoriteId = null;
+
+          update();
+        },
+      );
     }
   }
 
@@ -53,14 +124,20 @@ class FavoritesController extends GetxController with StatusMixin {
   }
 
   Future<void> clearFavorites() async {
-    try {
-      favoriteIds.clear();
+    final uid = authService.currentUser?.uid;
 
-      await localDataSource.saveFavorites([]);
+    if (uid == null) return;
 
-      changeStatus(StatusClass.success);
-    } catch (e) {
-      changeStatus(StatusClass.getAnotherError(message: e.toString()));
+    final ids = favoriteIds.toList();
+
+    for (final productId in ids) {
+      await firestoreServices.deleteData(
+        path: FirestorePaths.favorite(uid, productId),
+      );
     }
+
+    favoriteIds.clear();
+
+    changeStatus(StatusClass.success);
   }
 }

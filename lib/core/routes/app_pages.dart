@@ -13,6 +13,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/vie
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_view/cart_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_controller/product_details_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_view/details_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/favorite/favorite_view/favorite_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/home_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/order_status/order_failed_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/order_status/order_success_view.dart';
@@ -75,17 +76,6 @@ class AppPages {
       }),
     ),
 
-    // GetPage(
-    //   name: AppRoutes.kSearch,
-    //   page: () => const SearchView(),
-    //   binding: BindingsBuilder(() {
-    //     Get.lazyPut<ProductSearchController>(
-    //       () => ProductSearchController(
-    //         firestoreServices: Get.find<FirestoreServices>(),
-    //       ),
-    //     );
-    //   }),
-    // ),
     GetPage(
       name: AppRoutes.kSearch,
       page: () => const SearchView(),
@@ -115,5 +105,6 @@ class AppPages {
       page: () => const OrderSuccessView(),
     ),
     GetPage(name: AppRoutes.kOrderFailed, page: () => const OrderFailedView()),
+    GetPage(name: AppRoutes.kFavorites, page: () => const FavoriteView()),
   ];
 }
