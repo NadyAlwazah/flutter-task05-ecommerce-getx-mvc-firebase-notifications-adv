@@ -8,7 +8,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/formatters/card_expiry_input_formatter.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/formatters/card_number_input_formatter.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_card/add_card_view/widgets/mastercard_logo.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_view/widgets/mastercard_logo.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/custom_text_form_field.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/form_label.dart';
 

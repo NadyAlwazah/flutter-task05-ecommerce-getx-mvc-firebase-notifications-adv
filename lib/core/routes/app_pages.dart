@@ -2,8 +2,9 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/bin
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_card/add_card_controller/add_card_controller.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_card/add_card_view/add_card_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_controller/payment_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_view/payment_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_product/add_product_controller/add_product_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_product/add_product_view/add_product_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/login/login_controller/login_controller.dart';
@@ -95,9 +96,15 @@ class AppPages {
     GetPage(name: AppRoutes.kCart, page: () => const CartView()),
 
     GetPage(
-      name: AppRoutes.kAddCard,
-      page: () => const AddCardView(),
-      binding: BindingsBuilder(() => Get.lazyPut(() => AddCardController())),
+      name: AppRoutes.kPayment,
+      page: () => const PaymentView(),
+      binding: BindingsBuilder(
+        () => Get.lazyPut(
+          () => PaymentController(
+            notificationSenderServices: Get.find<NotificationSenderServices>(),
+          ),
+        ),
+      ),
     ),
 
     GetPage(

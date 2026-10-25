@@ -9,7 +9,7 @@ abstract class AppRoutes {
   static const kSearch = '/search';
   static const kAddProduct = '/add_product';
   static const kCart = '/cart';
-  static const kAddCard = '/add_card';
+  static const kPayment = '/payment';
   static const kOrderSuccess = '/order_success';
   static const kOrderFailed = '/order_failed';
 }

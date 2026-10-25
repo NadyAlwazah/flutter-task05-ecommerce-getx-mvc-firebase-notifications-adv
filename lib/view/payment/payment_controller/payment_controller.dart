@@ -2,10 +2,20 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_keys.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/storage_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-class AddCardController extends GetxController {
+class PaymentController extends GetxController {
+  final NotificationSenderServices notificationSenderServices;
+
+  PaymentController({required this.notificationSenderServices});
+
   final nameController = TextEditingController();
   final cardNumberController = TextEditingController();
   final expiryDateController = TextEditingController();
@@ -47,7 +57,7 @@ class AddCardController extends GetxController {
     super.onClose();
   }
 
-  void addCard() {
+  Future<void> confirmOrderAndNotify() async {
     if (!formKey.currentState!.validate()) {
       return;
     }
@@ -61,5 +71,21 @@ class AddCardController extends GetxController {
     log('Card Number: $cardNumber');
     log('Expiry Date: $expiryDate');
     log('CVC: $cvc');
+
+    final fcmToken = Get.find<StorageService>().read<String>(AppKeys.kFcmToken);
+
+    log('Token: $fcmToken');
+
+    if (fcmToken != null && fcmToken.isNotEmpty) {
+      await notificationSenderServices.sendNotificationToSelectedToken(
+        fcToken: fcmToken,
+        title: AppStrings.orderConfirmedTitle,
+        body: AppStrings.orderConfirmedBody,
+      );
+    }
+
+    await Get.find<CartController>().clearCart();
+
+    Get.offAllNamed(AppRoutes.kOrderSuccess);
   }
 }

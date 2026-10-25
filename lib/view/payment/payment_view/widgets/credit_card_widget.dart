@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/styles.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_card/add_card_view/widgets/credit_card_background_circle.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_card/add_card_view/widgets/mastercard_logo.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_view/widgets/credit_card_background_circle.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_view/widgets/mastercard_logo.dart';
 
 class CreditCardWidget extends StatelessWidget {
   const CreditCardWidget({

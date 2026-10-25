@@ -282,8 +282,6 @@ class CartController extends GetxController with StatusMixin {
 
     cartItems.clear();
 
-    AppSnackbar.success(AppStrings.cartCleared);
-
     update();
   }
 

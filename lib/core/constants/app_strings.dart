@@ -150,6 +150,11 @@ class AppStrings {
 
   static const String continueShopping = 'CONTINUE SHOPPING';
 
+  static const String orderConfirmedTitle = 'Order Confirmed 🎉';
+
+  static const String orderConfirmedBody =
+      'Your payment was successful and your order is being processed.';
+
   /// Search
   static const String findProducts = "Find Products";
   static const String searchForProducts = 'Search for products';

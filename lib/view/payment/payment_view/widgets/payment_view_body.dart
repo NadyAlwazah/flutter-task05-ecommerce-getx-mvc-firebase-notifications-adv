@@ -5,21 +5,21 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_padding.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_size.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_card/add_card_controller/add_card_controller.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_card/add_card_view/widgets/card_info_form.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_card/add_card_view/widgets/credit_card_widget.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_controller/payment_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_view/widgets/card_info_form.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_view/widgets/credit_card_widget.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/custom_button.dart';
 import 'package:get/get.dart';
 
-class AddCardViewBody extends StatelessWidget {
-  const AddCardViewBody({super.key});
+class PaymentViewBody extends StatelessWidget {
+  const PaymentViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
         padding: AppPadding.h30,
-        child: GetBuilder<AddCardController>(
+        child: GetBuilder<PaymentController>(
           builder: (controller) => Form(
             key: controller.formKey,
             child: Column(
@@ -52,7 +52,7 @@ class AddCardViewBody extends StatelessWidget {
 
                 AppGap.h(25),
                 CustomButton(
-                  onPressed: controller.addCard,
+                  onPressed: controller.confirmOrderAndNotify,
                   radius: AppSize.radius56,
                   text: AppStrings.useThisCard,
                   textColor: Colors.white,

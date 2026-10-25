@@ -58,7 +58,7 @@ class CheckoutBottomSheet extends StatelessWidget {
                   CheckoutInfoRow(
                     title: AppStrings.payment,
                     valueWidget: SvgPicture.asset(AppIcons.cardSvg),
-                    onTap: () => Get.toNamed(AppRoutes.kAddCard),
+                    onTap: () => Get.toNamed(AppRoutes.kPayment),
                   ),
 
                   Divider(height: 40.h),
@@ -88,11 +88,7 @@ class CheckoutBottomSheet extends StatelessWidget {
 
                   AppGap.h(35),
 
-                  CheckoutPlaceOrderButton(
-                    onPressed: () {
-                      Get.toNamed(AppRoutes.kOrderSuccess);
-                    },
-                  ),
+                  CheckoutPlaceOrderButton(onPressed: () {}),
                 ],
               ),
             ),

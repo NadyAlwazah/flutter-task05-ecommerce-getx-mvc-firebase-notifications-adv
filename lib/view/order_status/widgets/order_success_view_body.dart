@@ -74,7 +74,7 @@ class OrderSuccessViewBody extends StatelessWidget {
               padding: EdgeInsets.only(right: 10.w),
               child: TextButton.icon(
                 onPressed: () {
-                  Get.offAllNamed(AppRoutes.kHome);
+                  Get.offNamed(AppRoutes.kHome);
                 },
                 icon: Icon(
                   Icons.arrow_back_outlined,

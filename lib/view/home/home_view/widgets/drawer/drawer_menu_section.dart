@@ -31,7 +31,7 @@ class DrawerMenuSection extends StatelessWidget {
           svgPath: AppIcons.paymentCardSvg,
           title: AppStrings.paymentMethods,
           height: 13.45,
-          onTap: () => Get.toNamed(AppRoutes.kAddCard),
+          onTap: () => Get.toNamed(AppRoutes.kPayment),
         ),
         const DrawerItem(
           svgPath: AppIcons.promoCordSvg,

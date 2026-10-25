@@ -53,7 +53,7 @@ class OrderFailedViewBody extends StatelessWidget {
 
             TextButton.icon(
               onPressed: () {
-                Get.offAllNamed(AppRoutes.kHome);
+                Get.offNamed(AppRoutes.kHome);
               },
               icon: Icon(
                 Icons.arrow_back_outlined,
