@@ -3,9 +3,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/con
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/controllers/products_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/storage_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_model/cart_local_data_source.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/profile_controller.dart';
 import 'package:get/get.dart';
 
@@ -41,14 +39,11 @@ class HomeBinding extends Bindings {
       fenix: true,
     );
 
-    Get.lazyPut<CartLocalDataSource>(
-      () => CartLocalDataSource(storageService: Get.find<StorageService>()),
-      fenix: true,
-    );
-
     Get.lazyPut<CartController>(
-      () =>
-          CartController(cartLocalDataSource: Get.find<CartLocalDataSource>()),
+      () => CartController(
+        authService: Get.find<AuthService>(),
+        firestoreServices: Get.find<FirestoreServices>(),
+      ),
       fenix: true,
     );
   }

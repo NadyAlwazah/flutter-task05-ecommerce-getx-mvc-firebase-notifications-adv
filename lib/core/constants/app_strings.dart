@@ -104,6 +104,7 @@ class AppStrings {
       'Add products to your cart to see them here.';
 
   static const String productAddedToCart = 'Product added to cart';
+  static const String productQuantityUpdated = 'Product quantity updated';
   static const String productRemovedFromCart = 'Product removed from cart';
   static const String failedToRemoveProduct = 'Failed to remove product';
   static const String cartCleared = 'Cart cleared';

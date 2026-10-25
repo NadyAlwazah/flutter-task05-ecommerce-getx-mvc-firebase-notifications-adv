@@ -42,11 +42,13 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                 height: AppSize.icon24,
               ),
             ),
+
             AppGap.w24,
 
             GetBuilder<CartController>(
               builder: (controller) {
                 return IconWithBadge(
+                  isLoading: !controller.isCartLoaded,
                   count: controller.totalItemsCount,
                   child: CustomSvgIcon(
                     onTap: () => Get.toNamed(AppRoutes.kCart),

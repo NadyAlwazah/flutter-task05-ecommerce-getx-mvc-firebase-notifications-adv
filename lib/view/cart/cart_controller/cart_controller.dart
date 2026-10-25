@@ -1,18 +1,28 @@
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/controllers/products_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/status_class.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/firestore_paths.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/extensions/failure_extension.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/mixins/status_mixin.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_model/cart_item_model.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_model/cart_local_data_source.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:get/get.dart';
 
 class CartController extends GetxController with StatusMixin {
-  final CartLocalDataSource cartLocalDataSource;
+  final FirestoreServices firestoreServices;
+  final AuthService authService;
 
-  CartController({required this.cartLocalDataSource});
+  CartController({required this.firestoreServices, required this.authService});
 
   final List<CartItemModel> cartItems = [];
+
+  bool isCartLoaded = false;
+
+  String? loadingCartProductId;
+
+  String? updatingQuantityProductId;
 
   @override
   void onInit() {
@@ -21,25 +31,55 @@ class CartController extends GetxController with StatusMixin {
   }
 
   Future<void> loadCart() async {
-    try {
-      changeStatus(StatusClass.isLoading);
+    changeStatus(StatusClass.isLoading);
 
-      final items = await cartLocalDataSource.loadCart();
+    isCartLoaded = false;
 
-      cartItems
-        ..clear()
-        ..addAll(items);
+    final uid = authService.currentUser?.uid;
 
-      changeStatus(StatusClass.success);
-    } catch (e) {
-      changeStatus(StatusClass.getAnotherError(message: e.toString()));
+    if (uid == null) {
+      isCartLoaded = true;
+
+      changeStatus(
+        StatusClass.getAnotherError(message: 'User not authenticated'),
+      );
+
+      return;
     }
+
+    final result = await firestoreServices.getCollection<CartItemModel>(
+      path: FirestorePaths.cart(uid),
+      builder: (data, documentId) {
+        return CartItemModel.fromJson(data);
+      },
+    );
+
+    result.fold(
+      (failure) {
+        isCartLoaded = true;
+
+        changeStatus(failure.toStatusClass());
+      },
+      (items) {
+        cartItems
+          ..clear()
+          ..addAll(items);
+
+        isCartLoaded = true;
+
+        changeStatus(StatusClass.success);
+      },
+    );
   }
 
   Future<void> pruneInvalidItems() async {
     final products = Get.find<ProductsController>().allProducts;
 
     if (products.isEmpty) return;
+
+    final uid = authService.currentUser?.uid;
+
+    if (uid == null) return;
 
     final before = cartItems.length;
 
@@ -48,78 +88,171 @@ class CartController extends GetxController with StatusMixin {
     );
 
     if (cartItems.length != before) {
-      await cartLocalDataSource.saveCart(cartItems);
+      for (final item in cartItems) {
+        await firestoreServices.setData(
+          path: FirestorePaths.cartItem(uid, item.productId),
+          data: item.toJson(),
+        );
+      }
     }
 
     update();
   }
 
   Future<void> addToCart(String productId, {int quantity = 1}) async {
-    try {
-      final index = cartItems.indexWhere((item) => item.productId == productId);
+    loadingCartProductId = productId;
+    update();
 
-      if (index != -1) {
-        cartItems[index].quantity += quantity;
-      } else {
-        cartItems.add(CartItemModel(productId: productId, quantity: quantity));
-      }
+    final uid = authService.currentUser?.uid;
 
-      await cartLocalDataSource.saveCart(cartItems);
-
-      AppSnackbar.success(AppStrings.productAddedToCart);
-
+    if (uid == null) {
+      loadingCartProductId = null;
       update();
-    } catch (e) {
-      changeStatus(StatusClass.getAnotherError(message: e.toString()));
+      return;
     }
+
+    final index = cartItems.indexWhere((item) => item.productId == productId);
+
+    final newQuantity = index != -1
+        ? cartItems[index].quantity + quantity
+        : quantity;
+
+    final result = await firestoreServices.setData(
+      path: FirestorePaths.cartItem(uid, productId),
+      data: {'productId': productId, 'quantity': newQuantity},
+    );
+
+    result.fold(
+      (failure) {
+        loadingCartProductId = null;
+
+        AppSnackbar.error(failure.message);
+
+        update();
+      },
+      (_) {
+        final isAlreadyInCart = index != -1;
+
+        if (isAlreadyInCart) {
+          cartItems[index].quantity = newQuantity;
+        } else {
+          cartItems.add(
+            CartItemModel(productId: productId, quantity: quantity),
+          );
+        }
+
+        loadingCartProductId = null;
+
+        AppSnackbar.success(
+          isAlreadyInCart
+              ? AppStrings.productQuantityUpdated
+              : AppStrings.productAddedToCart,
+        );
+
+        update();
+      },
+    );
   }
 
   Future<void> removeFromCart(String productId) async {
-    try {
-      cartItems.removeWhere((item) => item.productId == productId);
+    final uid = authService.currentUser?.uid;
 
-      await cartLocalDataSource.saveCart(cartItems);
+    if (uid == null) return;
 
-      AppSnackbar.success(AppStrings.productRemovedFromCart);
+    final result = await firestoreServices.deleteData(
+      path: FirestorePaths.cartItem(uid, productId),
+    );
 
-      update();
-    } catch (e) {
-      changeStatus(StatusClass.getAnotherError(message: e.toString()));
+    result.fold(
+      (failure) {
+        AppSnackbar.error(failure.message);
+      },
+      (_) {
+        cartItems.removeWhere((item) => item.productId == productId);
 
-      AppSnackbar.error(AppStrings.failedToRemoveProduct);
-    }
+        AppSnackbar.success(AppStrings.productRemovedFromCart);
+
+        update();
+      },
+    );
   }
 
   Future<void> increaseQuantity(String productId) async {
-    try {
-      final item = cartItems.firstWhere((item) => item.productId == productId);
+    if (updatingQuantityProductId == productId) return;
 
-      item.quantity++;
+    updatingQuantityProductId = productId;
 
-      await cartLocalDataSource.saveCart(cartItems);
+    final uid = authService.currentUser?.uid;
 
-      update();
-    } catch (e) {
-      changeStatus(StatusClass.getAnotherError(message: e.toString()));
+    if (uid == null) {
+      updatingQuantityProductId = null;
+      return;
     }
+
+    final item = cartItems.firstWhere((item) => item.productId == productId);
+
+    final result = await firestoreServices.setData(
+      path: FirestorePaths.cartItem(uid, productId),
+      data: {'productId': productId, 'quantity': item.quantity + 1},
+    );
+
+    result.fold(
+      (failure) {
+        updatingQuantityProductId = null;
+
+        changeStatus(failure.toStatusClass());
+      },
+      (_) {
+        item.quantity++;
+
+        updatingQuantityProductId = null;
+
+        update();
+      },
+    );
   }
 
   Future<void> decreaseQuantity(String productId) async {
-    try {
-      final item = cartItems.firstWhere((item) => item.productId == productId);
+    if (updatingQuantityProductId == productId) return;
 
-      if (item.quantity > 1) {
-        item.quantity--;
-      } else {
-        cartItems.remove(item);
-      }
+    updatingQuantityProductId = productId;
 
-      await cartLocalDataSource.saveCart(cartItems);
+    final uid = authService.currentUser?.uid;
 
-      update();
-    } catch (e) {
-      changeStatus(StatusClass.getAnotherError(message: e.toString()));
+    if (uid == null) {
+      updatingQuantityProductId = null;
+      return;
     }
+
+    final item = cartItems.firstWhere((item) => item.productId == productId);
+
+    if (item.quantity <= 1) {
+      updatingQuantityProductId = null;
+
+      await removeFromCart(productId);
+
+      return;
+    }
+
+    final result = await firestoreServices.setData(
+      path: FirestorePaths.cartItem(uid, productId),
+      data: {'productId': productId, 'quantity': item.quantity - 1},
+    );
+
+    result.fold(
+      (failure) {
+        updatingQuantityProductId = null;
+
+        changeStatus(failure.toStatusClass());
+      },
+      (_) {
+        item.quantity--;
+
+        updatingQuantityProductId = null;
+
+        update();
+      },
+    );
   }
 
   bool isInCart(String productId) {
@@ -135,19 +268,23 @@ class CartController extends GetxController with StatusMixin {
   }
 
   Future<void> clearCart() async {
-    try {
-      cartItems.clear();
+    final uid = authService.currentUser?.uid;
 
-      await cartLocalDataSource.clearCart();
+    if (uid == null) return;
 
-      AppSnackbar.success(AppStrings.cartCleared);
+    final items = List<CartItemModel>.from(cartItems);
 
-      update();
-    } catch (e) {
-      changeStatus(StatusClass.getAnotherError(message: e.toString()));
-
-      AppSnackbar.error(AppStrings.failedToClearCart);
+    for (final item in items) {
+      await firestoreServices.deleteData(
+        path: FirestorePaths.cartItem(uid, item.productId),
+      );
     }
+
+    cartItems.clear();
+
+    AppSnackbar.success(AppStrings.cartCleared);
+
+    update();
   }
 
   double get totalPrice {
@@ -158,11 +295,7 @@ class CartController extends GetxController with StatusMixin {
         (product) => product.id == cartItem.productId,
       );
 
-      if (product == null) {
-        return sum;
-      }
-
-      return sum + (product.price * cartItem.quantity);
+      return product == null ? sum : sum + (product.price * cartItem.quantity);
     });
   }
 

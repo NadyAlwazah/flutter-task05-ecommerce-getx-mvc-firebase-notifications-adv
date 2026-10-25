@@ -10,4 +10,9 @@ class FirestorePaths {
       'users/$userId/favorites/$productId';
 
   static String favorites(String userId) => 'users/$userId/favorites';
+
+  static String cart(String userId) => 'users/$userId/cart';
+
+  static String cartItem(String userId, String productId) =>
+      'users/$userId/cart/$productId';
 }
