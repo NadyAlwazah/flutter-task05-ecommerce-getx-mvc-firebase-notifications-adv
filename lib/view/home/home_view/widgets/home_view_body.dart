@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/controllers/categories_controller.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/controllers/products_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/status_class.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_padding.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/categories_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/products_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/widgets/categories_list_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/widgets/home_filter_and_sort_section.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/widgets/products_grid_view.dart';

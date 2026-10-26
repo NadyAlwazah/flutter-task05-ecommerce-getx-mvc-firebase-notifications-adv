@@ -38,6 +38,10 @@ class AppStrings {
 
   static const String createAccount = 'Create an Account';
 
+  static const String welcome = 'Welcome';
+  static const String loginCompletedSuccessfully =
+      'login completed successfully';
+
   /// Labels
   static const String yourName = 'Your Name';
   static const String emailAddress = 'Email Address';

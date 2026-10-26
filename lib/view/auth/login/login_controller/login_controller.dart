@@ -3,20 +3,22 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/status_class.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/validators.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_keys.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/mixins/status_mixin.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/storage_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:get/get.dart';
 
 class LoginController extends GetxController with StatusMixin {
   final AuthService authService;
-
-  LoginController({required this.authService});
+  final NotificationManager notificationManager;
+  LoginController({
+    required this.authService,
+    required this.notificationManager,
+  });
 
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -68,27 +70,33 @@ class LoginController extends GetxController with StatusMixin {
         //!
         // await Get.find<NotificationManager>().syncTokenToFirestore();
         // ارفع التوكن للمستخدم الذي سجّل دخوله للتو
-        await Get.find<NotificationManager>().uploadTokenIfLoggedIn();
-
-        final token = Get.find<StorageService>().read<String>(
-          AppKeys.kFcmToken,
-        );
-
-        log('Token: $token');
-
-        if (token != null && token.isNotEmpty) {
-          await Get.find<NotificationSenderServices>()
-              .sendNotificationToSelectedToken(
-                fcToken: token,
-                title: 'Welcome 👋',
-                body: 'Login completed successfully',
-              );
-        }
+        await notificationManager.uploadTokenIfLoggedIn();
 
         changeStatus(StatusClass.success);
 
         Get.offAllNamed(AppRoutes.kHome);
+
+        _sendWelcomeNotification();
       },
     );
+  }
+
+  Future<void> _sendWelcomeNotification() async {
+    try {
+      final fcmToken = await notificationManager.getLatestToken();
+
+      if (fcmToken == null || fcmToken.isEmpty) return;
+
+      final userName = authService.currentUser?.displayName ?? 'User';
+
+      await Get.find<NotificationSenderServices>()
+          .sendNotificationToSelectedToken(
+            fcToken: fcmToken,
+            title: '${AppStrings.welcome} $userName 👋',
+            body: '$userName, ${AppStrings.loginCompletedSuccessfully}',
+          );
+    } catch (e) {
+      log('Welcome notification failed: $e');
+    }
   }
 }

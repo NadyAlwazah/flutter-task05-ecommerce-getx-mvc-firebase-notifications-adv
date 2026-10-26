@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/controllers/products_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/status_class.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/mixins/status_mixin.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/product_model.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/products_controller.dart';
 import 'package:get/get.dart';
 
 class ProductSearchController extends GetxController with StatusMixin {

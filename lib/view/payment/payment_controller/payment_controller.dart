@@ -2,11 +2,11 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_keys.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/storage_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -26,6 +26,15 @@ class PaymentController extends GetxController {
   final ImagePicker _picker = ImagePicker();
 
   File? cardImage;
+
+  @override
+  void onClose() {
+    nameController.dispose();
+    cardNumberController.dispose();
+    expiryDateController.dispose();
+    cvcController.dispose();
+    super.onClose();
+  }
 
   Future<void> pickImageFromGallery() async {
     final XFile? image = await _picker.pickImage(
@@ -48,44 +57,31 @@ class PaymentController extends GetxController {
     expiryDateController.addListener(update);
   }
 
-  @override
-  void onClose() {
-    nameController.dispose();
-    cardNumberController.dispose();
-    expiryDateController.dispose();
-    cvcController.dispose();
-    super.onClose();
-  }
-
   Future<void> confirmOrderAndNotify() async {
-    if (!formKey.currentState!.validate()) {
-      return;
-    }
-
-    final name = nameController.text.trim();
-    final cardNumber = cardNumberController.text.trim();
-    final expiryDate = expiryDateController.text.trim();
-    final cvc = cvcController.text.trim();
-
-    log('Name: $name');
-    log('Card Number: $cardNumber');
-    log('Expiry Date: $expiryDate');
-    log('CVC: $cvc');
-
-    final fcmToken = Get.find<StorageService>().read<String>(AppKeys.kFcmToken);
-
-    log('Token: $fcmToken');
-
-    if (fcmToken != null && fcmToken.isNotEmpty) {
-      await notificationSenderServices.sendNotificationToSelectedToken(
-        fcToken: fcmToken,
-        title: AppStrings.orderConfirmedTitle,
-        body: AppStrings.orderConfirmedBody,
-      );
-    }
+    if (!formKey.currentState!.validate()) return;
 
     await Get.find<CartController>().clearCart();
 
     Get.offAllNamed(AppRoutes.kOrderSuccess);
+
+    _sendOrderConfirmedNotification();
+  }
+
+  Future<void> _sendOrderConfirmedNotification() async {
+    try {
+      final fcmToken = await Get.find<NotificationManager>().getLatestToken();
+      if (fcmToken == null || fcmToken.isEmpty) return;
+
+      final userName =
+          Get.find<AuthService>().currentUser?.displayName ?? 'User';
+
+      await notificationSenderServices.sendNotificationToSelectedToken(
+        fcToken: fcmToken,
+        title: AppStrings.orderConfirmedTitle,
+        body: '$userName, ${AppStrings.orderConfirmedBody}',
+      );
+    } catch (e) {
+      log('Order notification failed: $e');
+    }
   }
 }

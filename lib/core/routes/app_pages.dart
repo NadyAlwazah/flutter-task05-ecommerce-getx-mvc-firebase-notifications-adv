@@ -2,6 +2,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/bin
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_controller/payment_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_view/payment_view.dart';
@@ -54,7 +55,10 @@ class AppPages {
       page: () => const LoginView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(
-          () => LoginController(authService: Get.find<AuthService>()),
+          () => LoginController(
+            authService: Get.find<AuthService>(),
+            notificationManager: Get.find<NotificationManager>(),
+          ),
         );
       }),
     ),

@@ -17,36 +17,50 @@ class NotificationManager {
   final AuthService authService;
   final FirestoreServices firestoreServices;
 
-  // مفتاح يمثل: آخر توكن رُفع بنجاح لهذا المستخدم
+  // مفتاح يمثل آخر توكن رُفع بنجاح لهذا المستخدم
   String _uploadedTokenKey(String uid) => '${AppKeys.kFcmToken}_uploaded_$uid';
+
+  /// كتابة محلية آمنة فشلها لا يوقف بقية العمليات
+  Future<void> _safeWrite(String key, String value) async {
+    try {
+      await storageService.write(key, value);
+    } catch (e) {
+      log('Storage write failed for $key: $e');
+    }
+  }
 
   /// يُستدعى عند وصول توكن جديد (أول تشغيل أو تحديث)
   Future<void> compareToken({required String generatedFcmToken}) async {
     final currentToken = storageService.read<String>(AppKeys.kFcmToken);
 
     if (generatedFcmToken != currentToken) {
-      await storageService.write(AppKeys.kFcmToken, generatedFcmToken);
+      await _safeWrite(AppKeys.kFcmToken, generatedFcmToken);
     }
 
-    await uploadTokenIfLoggedIn();
+    await uploadTokenIfLoggedIn(token: generatedFcmToken);
   }
 
-  /// يرفع التوكن فقط إذا لم يكن مرفوعًا مسبقًا لهذا المستخدم
-  Future<void> uploadTokenIfLoggedIn() async {
+  /// يرفع التوكن فقط إذا لم يكن مرفوعاً مسبقاً لهذا المستخدم
+  Future<void> uploadTokenIfLoggedIn({String? token}) async {
     final user = authService.currentUser;
     if (user == null) return;
 
-    String? token = storageService.read<String>(AppKeys.kFcmToken);
+    token ??= storageService.read<String>(AppKeys.kFcmToken);
 
     if (token == null || token.isEmpty) {
-      token = await FirebaseMessaging.instance.getToken();
+      try {
+        token = await FirebaseMessaging.instance.getToken();
+      } catch (e) {
+        log('FCM getToken failed: $e');
+        return;
+      }
       if (token == null || token.isEmpty) return;
-      await storageService.write(AppKeys.kFcmToken, token);
+      await _safeWrite(AppKeys.kFcmToken, token);
     }
 
     final uploadedKey = _uploadedTokenKey(user.uid);
 
-    // نفس التوكن مرفوع فعلًا لهذا المستخدم، لا داعي لأي عملية
+    // نفس التوكن مرفوع فعلًا لهذا المستخدم لا داعي لأي عملية
     if (storageService.read<String>(uploadedKey) == token) return;
 
     try {
@@ -54,11 +68,23 @@ class NotificationManager {
         path: 'users/${user.uid}',
         data: {'fcmToken': token},
       );
-
-      // نسجّل "تم الرفع" بعد نجاح الكتابة فقط
-      await storageService.write(uploadedKey, token);
     } catch (e) {
-      log('FCM token upload failed: $e'); // سيُعاد المحاولة لاحقًا
+      log('FCM token upload failed: $e');
+      return;
     }
+
+    await _safeWrite(uploadedKey, token);
+  }
+
+  /// يرجع أحدث توكن أولا ثم المحلي كاحتياط
+
+  Future<String?> getLatestToken() async {
+    try {
+      final token = await FirebaseMessaging.instance.getToken();
+      if (token != null && token.isNotEmpty) return token;
+    } catch (e) {
+      log('getToken failed: $e');
+    }
+    return storageService.read<String>(AppKeys.kFcmToken);
   }
 }

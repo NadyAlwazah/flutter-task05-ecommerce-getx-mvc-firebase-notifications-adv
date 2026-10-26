@@ -58,7 +58,6 @@ class NotificationService extends GetxService {
         onToken(token);
       }
     } catch (e) {
-      // يحصل عند غياب Google Play أو الإنترنت؛ لا نوقف التطبيق
       log('FCM getToken failed: $e');
     }
   }
@@ -137,9 +136,7 @@ class NotificationService extends GetxService {
       } else if (decoded is Map) {
         _navigateFromData(decoded.cast<String, dynamic>());
       }
-    } catch (_) {
-      // Ignore malformed payloads silently.
-    }
+    } catch (_) {}
   }
 
   void _navigateFromData(Map<String, dynamic> data) {

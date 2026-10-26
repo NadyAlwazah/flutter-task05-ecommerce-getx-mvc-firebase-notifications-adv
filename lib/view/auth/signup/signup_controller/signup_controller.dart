@@ -52,6 +52,8 @@ class SignupController extends GetxController with StatusMixin {
         log(failure.message);
       },
       (credential) async {
+        await credential.user?.updateDisplayName(nameController.text.trim());
+
         final user = UserModel(
           id: credential.user!.uid,
           name: nameController.text.trim(),
