@@ -5,7 +5,6 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_size.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/product_model.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_controller/product_details_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_view/widgets/details_content_container.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_view/widgets/product_description.dart';
@@ -68,14 +67,19 @@ class DetailsViewBody extends StatelessWidget {
                   text: AppStrings.addToCart,
                   textColor: Colors.white,
                   radius: AppSize.radius56,
+                  // onPressed: () {
+                  //   final detailsController =
+                  //       Get.find<ProductDetailsController>();
+                  //   Get.find<CartController>().addToCart(
+                  //     productModel.id,
+                  //     quantity: detailsController.quantity,
+                  //   );
+                  //   detailsController.resetQuantity();
+                  // },
                   onPressed: () {
-                    final detailsController =
-                        Get.find<ProductDetailsController>();
-                    Get.find<CartController>().addToCart(
+                    Get.find<ProductDetailsController>().addProductToCart(
                       productModel.id,
-                      quantity: detailsController.quantity,
                     );
-                    detailsController.resetQuantity();
                   },
                 ),
               ],
