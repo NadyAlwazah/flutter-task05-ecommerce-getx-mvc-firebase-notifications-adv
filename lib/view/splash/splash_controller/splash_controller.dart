@@ -8,10 +8,13 @@ class SplashController extends GetxController {
   SplashController({required this.authService});
 
   Future<void> checkLoginStatus() async {
-    if (authService.isLoggedIn) {
+    if (authService.isLoggedIn && authService.rememberMe) {
       Get.offAllNamed(AppRoutes.kHome);
-    } else {
-      Get.offAllNamed(AppRoutes.kLogin);
+      return;
     }
+
+    await authService.signOut();
+
+    Get.offAllNamed(AppRoutes.kWelcome);
   }
 }

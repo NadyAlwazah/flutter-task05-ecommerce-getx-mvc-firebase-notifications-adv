@@ -88,3 +88,21 @@ class NotificationManager {
     return storageService.read<String>(AppKeys.kFcmToken);
   }
 }
+
+//?        بشكل جيد لأن Single Responsibility Principle (SRP) هذاالكلاس يطبق Design ومن ناحية ال
+//?    (حفظه، مقارنته، ورفعه) FCM Token  مسؤوليته الوحيدة هي إدارة
+//?    .مستقلة Services مفصولة في Firestoreبينما التخزين والمصادقة و
+
+// compareToken()
+// 1- .يقرأ التوكن المحلي
+// 2- .يقارن مع الجديد
+// 3- .يحفظ الجديد إن تغيّر
+// 4- .Firestore يحاول رفعه إلى
+
+// uploadTokenIfLoggedIn()
+// 1- .يتأكد من وجود مستخدم
+// 2- .يحصل على التوكن
+// 3- .يجلب توكن جديد عند الحاجة
+// 4- .يتأكد أنه غير مرفوع سابقاً
+// 5- .Firestore يرفعه إلى
+// 6- .يحفظ أنه تم رفعه

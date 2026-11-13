@@ -56,6 +56,7 @@ class LoginController extends GetxController with StatusMixin {
     final result = await authService.signIn(
       email: emailController.text.trim(),
       password: passwordController.text.trim(),
+      rememberMe: rememberMe,
     );
 
     await result.fold(

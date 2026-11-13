@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
@@ -9,12 +11,9 @@ import 'package:get/get.dart';
 
 class InitializeBinding extends Bindings {
   @override
-  void dependencies() {
-    // ما تحتاجه الشاشات
-  }
+  void dependencies() {}
 
   static Future<void> init() async {
-    // ما يحتاجه ال main
     await Firebase.initializeApp();
     await Get.putAsync(() => StorageService().init(), permanent: true);
 
@@ -32,5 +31,21 @@ class InitializeBinding extends Bindings {
 
     Get.put(NotificationService(), permanent: true);
     Get.put(NotificationSenderServices(), permanent: true);
+
+    await _initializeNotifications();
+  }
+
+  static Future<void> _initializeNotifications() async {
+    try {
+      await Get.find<NotificationService>().initialize(
+        onToken: (token) async {
+          await Get.find<NotificationManager>().compareToken(
+            generatedFcmToken: token,
+          );
+        },
+      );
+    } catch (e) {
+      log('Notification init failed: $e');
+    }
   }
 }

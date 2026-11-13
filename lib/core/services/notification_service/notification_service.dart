@@ -32,14 +32,26 @@ class NotificationService extends GetxService {
   Future<void> initialize({required Function(String token) onToken}) async {
     FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
+    /// .طلب صلاحيات الإشعارات من المستخدم
     await _requestPermissions();
+
+    /// .إعداد الإشعارات المحلية وإنشاء قناة الأندرويد
     await _initializeLocalNotifications();
+
+    /// .استقبال وعرض الإشعارات أثناء فتح التطبيق
     await _configureForegroundMessages();
+
+    /// .معالجة الضغط على الإشعارات
     await _configureNotificationClickHandling();
+
+    ///  .callback وارساله لل FCM Token جلب أول
     await _loadInitialToken(onToken);
+
+    ///  .وإرسال التوكن الجديد FCM Token الاستماع لتغيّر
     _listenTokenRefresh(onToken);
   }
 
+  /// .طلب صلاحيات الإشعارات من المستخدم
   Future<void> _requestPermissions() async {
     await _messaging.requestPermission(
       alert: true,
@@ -49,6 +61,7 @@ class NotificationService extends GetxService {
     );
   }
 
+  ///  .callback وارساله لل FCM Token جلب أول
   Future<void> _loadInitialToken(Function(String token) onToken) async {
     try {
       final token = await _messaging.getToken();
@@ -62,6 +75,7 @@ class NotificationService extends GetxService {
     }
   }
 
+  ///  .وإرسال التوكن الجديد FCM Token الاستماع لتغيّر
   void _listenTokenRefresh(Function(String token) onToken) {
     _messaging.onTokenRefresh.listen((token) {
       if (token.isNotEmpty) {
@@ -70,6 +84,7 @@ class NotificationService extends GetxService {
     });
   }
 
+  /// .إعداد الإشعارات المحلية وإنشاء قناة الأندرويد
   Future<void> _initializeLocalNotifications() async {
     const androidSettings = AndroidInitializationSettings(
       '@mipmap/ic_launcher',
@@ -96,6 +111,7 @@ class NotificationService extends GetxService {
         ?.createNotificationChannel(_androidChannel);
   }
 
+  /// .استقبال وعرض الإشعارات أثناء فتح التطبيق
   Future<void> _configureForegroundMessages() async {
     await FirebaseMessaging.instance
         .setForegroundNotificationPresentationOptions(
@@ -109,12 +125,14 @@ class NotificationService extends GetxService {
     });
   }
 
+  /// .معالجة الضغط على الإشعارات
   Future<void> _configureNotificationClickHandling() async {
     FirebaseMessaging.onMessageOpenedApp.listen(_handleRemoteMessageClick);
 
     final initialMessage = await FirebaseMessaging.instance.getInitialMessage();
 
     if (initialMessage != null) {
+      /// معالجة الضغط على إشعار Firebase.
       _handleRemoteMessageClick(initialMessage);
     }
   }
@@ -123,6 +141,7 @@ class NotificationService extends GetxService {
     _navigateFromData(message.data);
   }
 
+  /// معالجة الضغط على إشعار محلي.
   void _handleLocalNotificationClick(String? payload) {
     if (payload == null || payload.isEmpty) {
       return;
@@ -139,6 +158,7 @@ class NotificationService extends GetxService {
     } catch (_) {}
   }
 
+  /// التنقل للشاشة المناسبة حسب بيانات الإشعار.
   void _navigateFromData(Map<String, dynamic> data) {
     final type = data['type'];
     // final String? id = data['id'];
@@ -161,6 +181,7 @@ class NotificationService extends GetxService {
     }
   }
 
+  /// عرض إشعار محلي عند وصول رسالة والتطبيق مفتوح.
   Future<void> _showForegroundNotification(RemoteMessage message) async {
     await _localNotificationsPlugin.show(
       id: message.hashCode,

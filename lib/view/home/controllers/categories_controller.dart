@@ -33,10 +33,6 @@ class CategoriesController extends GetxController with StatusMixin {
 
     result.fold(
       (failure) {
-        // if (failure is NoInternetFailure) {
-        //   changeStatus(StatusClass.noInternet);
-        //   return;
-        // }
         changeStatus(StatusClass.getAnotherError(message: failure.message));
       },
       (categoriesData) {

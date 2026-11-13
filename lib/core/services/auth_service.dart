@@ -17,15 +17,20 @@ class AuthService extends GetxService {
 
   String? get cachedToken => _storage.read<String>(AppKeys.kAccessToken);
 
+  bool get rememberMe => _storage.read<bool>(AppKeys.kRememberMe) ?? false;
+
   Future<Either<Failure, UserCredential>> signIn({
     required String email,
     required String password,
+    required bool rememberMe,
   }) async {
     try {
       final credential = await _auth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
+
+      await _storage.write(AppKeys.kRememberMe, rememberMe);
 
       await _saveToken();
 
@@ -86,6 +91,7 @@ class AuthService extends GetxService {
       await _auth.signOut();
 
       await _storage.remove(AppKeys.kAccessToken);
+      await _storage.remove(AppKeys.kRememberMe);
 
       return const Right(unit);
     } on FirebaseAuthException catch (e) {
