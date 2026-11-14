@@ -93,6 +93,7 @@ class AppStrings {
   /// Add product
   static const String addProduct = "Add Product";
   static const String addProductSuccess = 'Product added successfully';
+  static const String category = 'Category';
 
   /// Details
   static const String selectSize = 'SELECT SIZE';

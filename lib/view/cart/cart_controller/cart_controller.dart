@@ -6,7 +6,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_model/cart_item_model.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/products_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/home_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:get/get.dart';
 
@@ -73,7 +73,7 @@ class CartController extends GetxController with StatusMixin {
   }
 
   Future<void> pruneInvalidItems() async {
-    final products = Get.find<ProductsController>().allProducts;
+    final products = Get.find<HomeController>().allProducts;
 
     if (products.isEmpty) return;
 
@@ -286,7 +286,8 @@ class CartController extends GetxController with StatusMixin {
   }
 
   double get totalPrice {
-    final productsController = Get.find<ProductsController>();
+    // final productsController = Get.find<ProductsController>();
+    final productsController = Get.find<HomeController>();
 
     return cartItems.fold<double>(0, (sum, cartItem) {
       final product = productsController.allProducts.firstWhereOrNull(

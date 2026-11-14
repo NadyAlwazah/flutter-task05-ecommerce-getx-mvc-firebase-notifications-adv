@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/status_class.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_product/add_product_controller/add_product_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_product/add_product_view/widgets/category_dropdown_shimmer.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/categories_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/home_controller.dart';
 import 'package:get/get.dart';
 
 class CategoryDropdown extends StatelessWidget {
@@ -10,7 +11,7 @@ class CategoryDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CategoriesController>(
+    return GetBuilder<HomeController>(
       builder: (categoriesController) {
         if (categoriesController.status == StatusClass.isLoading) {
           return const CategoryDropdownShimmer();
@@ -28,7 +29,7 @@ class CategoryDropdown extends StatelessWidget {
               value: addProductController.selectedCategory,
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
-                labelText: 'Category',
+                labelText: AppStrings.category,
               ),
               items: categoriesController.categories.map((category) {
                 return DropdownMenuItem<String>(

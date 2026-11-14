@@ -5,8 +5,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_gap.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/styles.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/categories_controller.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/products_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/home_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/widgets/categories_list_view_shimmer.dart';
 import 'package:get/get.dart';
 
@@ -15,7 +14,7 @@ class CategoriesListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CategoriesController>(
+    return GetBuilder<HomeController>(
       builder: (controller) {
         if (controller.status == StatusClass.isLoading) {
           return const CategoriesListViewShimmer();
@@ -55,13 +54,7 @@ class CategoriesListView extends StatelessWidget {
 
                     return GestureDetector(
                       onTap: () {
-                        final category = controller.categories[index];
-
                         controller.changeCategory(index);
-
-                        Get.find<ProductsController>().filterByCategory(
-                          category == AppStrings.allCategory ? null : category,
-                        );
                       },
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
