@@ -6,7 +6,6 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_view/widgets/cart_empty_state.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_view/widgets/cart_item_card.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/home_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_loader.dart';
 import 'package:get/get.dart';
 
@@ -27,8 +26,6 @@ class CartListView extends StatelessWidget {
           return const CartEmptyState();
         }
 
-        final productsController = Get.find<HomeController>();
-
         return CustomScrollView(
           slivers: [
             SliverList.builder(
@@ -36,9 +33,7 @@ class CartListView extends StatelessWidget {
               itemBuilder: (context, index) {
                 final cartItem = cartController.cartItems[index];
 
-                final product = productsController.allProducts
-                    .where((product) => product.id == cartItem.productId)
-                    .firstOrNull;
+                final product = cartController.getCartProduct(cartItem);
 
                 if (product == null) {
                   return const SizedBox.shrink();
