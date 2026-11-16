@@ -11,4 +11,5 @@ class AppColors {
   static Color shimmerHighlight = Colors.grey.shade100;
   static const Color gradientStart = Color(0xFF7F77FE);
   static const Color gradientEnd = Color(0xFFA573FF);
+  static const Color hintText = Color(0xFFAEAEAE);
 }

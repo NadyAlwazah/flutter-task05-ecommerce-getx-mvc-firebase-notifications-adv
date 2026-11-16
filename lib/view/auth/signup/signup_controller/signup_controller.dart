@@ -1,15 +1,20 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/status_class.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_constants.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/firestore_paths.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/helpful_function/pick_image.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/mixins/status_mixin.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/user_model.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/image_picker/image_picker_bottom_sheet.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 
 class SignupController extends GetxController with StatusMixin {
   final AuthService authService;
@@ -22,12 +27,18 @@ class SignupController extends GetxController with StatusMixin {
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  final commercialNameController = TextEditingController();
+  final commercialAccountController = TextEditingController();
+
+  File? storeLicense;
 
   @override
   void onClose() {
     nameController.dispose();
     emailController.dispose();
     passwordController.dispose();
+    commercialNameController.dispose();
+    commercialAccountController.dispose();
     super.onClose();
   }
 
@@ -59,6 +70,9 @@ class SignupController extends GetxController with StatusMixin {
           name: nameController.text.trim(),
           email: emailController.text.trim(),
           avatar: AppConstants.defaultAvatar,
+          commercialName: commercialNameController.text.trim(),
+          commercialAccount: commercialAccountController.text.trim(),
+          storeLicense: '',
         );
 
         final firestoreResult = await firestore.setData(
@@ -83,6 +97,26 @@ class SignupController extends GetxController with StatusMixin {
           },
         );
       },
+    );
+  }
+
+  Future<void> pickStoreLicense(ImageSource source) async {
+    final image = await pickImage(source);
+
+    if (image == null) return;
+
+    storeLicense = image;
+    update();
+  }
+
+  void showLicensePicker() {
+    Get.bottomSheet(
+      ImagePickerBottomSheet(
+        onSelected: pickStoreLicense,
+        title: AppStrings.uploadStoreLicense,
+        subtitle: AppStrings.chooseHowYouWantToAddYourLicenseImage,
+      ),
+      backgroundColor: Colors.transparent,
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/validators.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_colors.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_icons.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_padding.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_size.dart';
@@ -15,11 +16,18 @@ class SignupFormFields extends StatelessWidget {
     required this.nameController,
     required this.emailController,
     required this.passwordController,
+    required this.commercialNameController,
+    required this.commercialAccountController,
+    required this.onPickLicense,
   });
 
   final TextEditingController nameController;
   final TextEditingController emailController;
   final TextEditingController passwordController;
+  final TextEditingController commercialNameController;
+  final TextEditingController commercialAccountController;
+
+  final VoidCallback onPickLicense;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +43,7 @@ class SignupFormFields extends StatelessWidget {
             controller: nameController,
             hintText: AppStrings.hintFullName,
             hintStyle: Styles.textStyle13W400Lato.copyWith(
-              color: const Color(0xFFAEAEAE),
+              color: AppColors.hintText,
             ),
             textInputType: TextInputType.name,
             validator: Validators.validateFullName,
@@ -55,7 +63,7 @@ class SignupFormFields extends StatelessWidget {
             controller: emailController,
             hintText: AppStrings.hintEmail,
             hintStyle: Styles.textStyle13W400Lato.copyWith(
-              color: const Color(0xFFAEAEAE),
+              color: AppColors.hintText,
             ),
             textInputType: TextInputType.emailAddress,
             validator: Validators.validateEmail,
@@ -75,7 +83,7 @@ class SignupFormFields extends StatelessWidget {
             controller: passwordController,
             hintText: AppStrings.hintPassword,
             hintStyle: Styles.textStyle13W400Lato.copyWith(
-              color: const Color(0xFFAEAEAE),
+              color: AppColors.hintText,
             ),
             textInputType: TextInputType.text,
             obscureText: true,
@@ -84,6 +92,53 @@ class SignupFormFields extends StatelessWidget {
               width: AppSize.icon24,
               height: AppSize.icon24,
               child: Center(child: SvgPicture.asset(AppIcons.lockSvg)),
+            ),
+          ),
+
+          const SizedBox(height: 24),
+
+          // Commercial Name
+          const FormLabel(text: AppStrings.commercialName),
+          const SizedBox(height: 11),
+
+          CustomTextFormField(
+            controller: commercialNameController,
+            hintText: AppStrings.hintCommerialName,
+            hintStyle: Styles.textStyle13W400Lato.copyWith(
+              color: AppColors.hintText,
+            ),
+            textInputType: TextInputType.text,
+            prefixIcon: const Icon(Icons.storefront_outlined),
+          ),
+
+          const SizedBox(height: 24),
+
+          // Commercial Account
+          const FormLabel(text: AppStrings.commercialAccount),
+          const SizedBox(height: 11),
+
+          CustomTextFormField(
+            controller: commercialAccountController,
+            hintText: AppStrings.hintCommerialAccount,
+            hintStyle: Styles.textStyle13W400Lato.copyWith(
+              color: AppColors.hintText,
+            ),
+            textInputType: TextInputType.text,
+            prefixIcon: const Icon(Icons.badge_outlined),
+          ),
+
+          const SizedBox(height: 24),
+
+          // Store License
+          const FormLabel(text: AppStrings.storeLicense),
+          const SizedBox(height: 11),
+
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: onPickLicense,
+              icon: const Icon(Icons.upload_file),
+              label: const Text(AppStrings.uploadStoreLicense),
             ),
           ),
         ],

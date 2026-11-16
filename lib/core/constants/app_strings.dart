@@ -50,6 +50,9 @@ class AppStrings {
   static const String description = "Description";
   static const String price = "Price";
   static const String imageUrl = "Image Url";
+  static const String commercialName = 'Commercial Name';
+  static const String commercialAccount = 'Commercial Account';
+  static const String storeLicense = 'Store License';
 
   /// Hints
   static const String hintFullName = 'Your Full Name';
@@ -60,6 +63,8 @@ class AppStrings {
   static const String hintPrice = "Enter price";
   static const String hintImageUrl = "Enter image url";
   static const String hintSearch = "Search";
+  static const String hintCommerialName = 'Enter commercial name';
+  static const String hintCommerialAccount = 'Enter commercial account';
 
   /// Home
   static const String filterAndSort = 'FILTER & SORT';
@@ -173,4 +178,16 @@ class AppStrings {
   static const String noFavoriteProductsYet = 'No Favorite Products Yet';
   static const String addProductsToFavoritesMessage =
       'Add products to your favorites to see them here.';
+
+  /// Image Picker
+  static const String uploadImage = 'Upload Image';
+  static const String chooseHowYouWantToAddYourImage =
+      'Choose how you want to add your image';
+  static const String takeAPhoto = 'Take a photo';
+  static const String useYourCamera = 'Use your camera';
+  static const String chooseFromGallery = 'Choose from gallery';
+  static const String pickAnExistingPhoto = 'Pick an existing photo';
+  static const String uploadStoreLicense = 'Upload Store License';
+  static const String chooseHowYouWantToAddYourLicenseImage =
+      'Choose how you want to add your license image';
 }

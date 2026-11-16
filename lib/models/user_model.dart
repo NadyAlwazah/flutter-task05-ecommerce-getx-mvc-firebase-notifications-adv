@@ -9,12 +9,18 @@ class UserModel extends Equatable {
   final String? password;
   final String avatar;
 
+  final String commercialName;
+  final String commercialAccount;
+  final String? storeLicense;
   const UserModel({
     this.id,
     required this.name,
     required this.email,
     this.password,
     required this.avatar,
+    required this.commercialName,
+    required this.commercialAccount,
+    this.storeLicense,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -24,6 +30,9 @@ class UserModel extends Equatable {
       email: json['email'] ?? '',
       password: json['password'],
       avatar: json['avatar'] ?? '',
+      commercialName: json['commercialName'] ?? '',
+      commercialAccount: json['commercialAccount'] ?? '',
+      storeLicense: json['storeLicense'],
     );
   }
 
@@ -42,6 +51,10 @@ class UserModel extends Equatable {
       data['password'] = password;
     }
 
+    if (storeLicense != null) {
+      data['storeLicense'] = storeLicense;
+    }
+
     return data;
   }
 
@@ -51,6 +64,9 @@ class UserModel extends Equatable {
     String? email,
     String? password,
     String? avatar,
+    String? commercialName,
+    String? commercialAccount,
+    String? storeLicense,
   }) {
     return UserModel(
       id: id ?? this.id,
@@ -58,9 +74,21 @@ class UserModel extends Equatable {
       email: email ?? this.email,
       password: password ?? this.password,
       avatar: avatar ?? this.avatar,
+      commercialName: commercialName ?? this.commercialName,
+      commercialAccount: commercialAccount ?? this.commercialAccount,
+      storeLicense: storeLicense ?? this.storeLicense,
     );
   }
 
   @override
-  List<Object?> get props => [id, name, email, password, avatar];
+  List<Object?> get props => [
+    id,
+    name,
+    email,
+    password,
+    avatar,
+    commercialName,
+    commercialAccount,
+    storeLicense,
+  ];
 }

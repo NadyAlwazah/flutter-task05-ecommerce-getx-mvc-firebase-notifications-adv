@@ -38,7 +38,7 @@ class LoginFormFields extends GetView<LoginController> {
               controller: emailController,
               hintText: AppStrings.hintEmail,
               hintStyle: Styles.textStyle13W400Lato.copyWith(
-                color: const Color(0xFFAEAEAE),
+                color: AppColors.hintText,
               ),
               textInputType: TextInputType.emailAddress,
               validator: Validators.validateEmail,
@@ -74,7 +74,7 @@ class LoginFormFields extends GetView<LoginController> {
             controller: passwordController,
             hintText: AppStrings.hintPassword,
             hintStyle: Styles.textStyle13W400Lato.copyWith(
-              color: const Color(0xFFAEAEAE),
+              color: AppColors.hintText,
             ),
             textInputType: TextInputType.text,
             obscureText: true,
