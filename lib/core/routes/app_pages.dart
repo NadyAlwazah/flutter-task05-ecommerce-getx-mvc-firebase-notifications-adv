@@ -4,6 +4,8 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/supabase_storage_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/data/account_draft_dao.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/welcome/welcome_view/welcome_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_controller/payment_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_view/payment_view.dart';
@@ -44,10 +46,17 @@ class AppPages {
       name: AppRoutes.kSignup,
       page: () => const SignupView(),
       binding: BindingsBuilder(() {
+        Get.lazyPut<AccountDraftDao>(() => AccountDraftDao());
+        Get.lazyPut<SupabaseStorageService>(
+          () => SupabaseStorageService(),
+          fenix: true,
+        );
         Get.lazyPut(
           () => SignupController(
             authService: Get.find<AuthService>(),
             firestore: Get.find<FirestoreServices>(),
+            draftDao: Get.find<AccountDraftDao>(),
+            storageService: Get.find<SupabaseStorageService>(),
           ),
         );
       }),

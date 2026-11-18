@@ -23,6 +23,10 @@ class AppStrings {
   static const String joinAgreement =
       "By joining I agree to receive emails from Geeta.";
   static const String alreadyHaveAccount = 'Already have an account? ';
+  static const String pleaseUploadStoreLicense = 'Please upload store license';
+  static const String signupSuccess = 'Signup Success';
+  static const String dataSavedLocally =
+      'Data saved locally. Complete signup when internet is available.';
 
   /// Login
   static const String welcomeBack = 'Welcome Back!';

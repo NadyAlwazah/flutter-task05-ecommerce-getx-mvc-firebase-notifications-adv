@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/storage_service.dart';
 import 'package:get/get.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class InitializeBinding extends Bindings {
   @override
@@ -15,6 +17,7 @@ class InitializeBinding extends Bindings {
 
   static Future<void> init() async {
     await Firebase.initializeApp();
+    await _initializeSupabase();
     await Get.putAsync(() => StorageService().init(), permanent: true);
 
     Get.put(AuthService(), permanent: true);
@@ -46,6 +49,20 @@ class InitializeBinding extends Bindings {
       );
     } catch (e) {
       log('Notification init failed: $e');
+    }
+  }
+
+  static Future<void> _initializeSupabase() async {
+    try {
+      await Supabase.initialize(
+        publishableKey: 'sb_publishable_wKihjdkInFP0UlbrIyXvzg_DBtPSA8M',
+        url: 'https://watkkituegduzyvzdeth.supabase.co',
+      );
+
+      debugPrint('Supabase Initialized');
+    } catch (e, s) {
+      debugPrint('Supabase Error: $e');
+      debugPrintStack(stackTrace: s);
     }
   }
 }

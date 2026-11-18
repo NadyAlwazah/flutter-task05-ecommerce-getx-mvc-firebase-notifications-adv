@@ -43,6 +43,7 @@ class SignupViewBody extends StatelessWidget {
                         controller.commercialNameController,
                     commercialAccountController:
                         controller.commercialAccountController,
+                    storeLicense: controller.storeLicense,
                     onPickLicense: controller.showLicensePicker,
                   ),
                 ),

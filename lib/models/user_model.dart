@@ -6,17 +6,15 @@ class UserModel extends Equatable {
   final String? id;
   final String name;
   final String email;
-  final String? password;
   final String avatar;
-
   final String commercialName;
   final String commercialAccount;
   final String? storeLicense;
+
   const UserModel({
     this.id,
     required this.name,
     required this.email,
-    this.password,
     required this.avatar,
     required this.commercialName,
     required this.commercialAccount,
@@ -28,7 +26,6 @@ class UserModel extends Equatable {
       id: json['id'],
       name: json['name'] ?? '',
       email: json['email'] ?? '',
-      password: json['password'],
       avatar: json['avatar'] ?? '',
       commercialName: json['commercialName'] ?? '',
       commercialAccount: json['commercialAccount'] ?? '',
@@ -41,14 +38,12 @@ class UserModel extends Equatable {
       'name': name,
       'email': email,
       'avatar': avatar,
+      'commercialName': commercialName,
+      'commercialAccount': commercialAccount,
     };
 
     if (id != null) {
       data['id'] = id;
-    }
-
-    if (password != null) {
-      data['password'] = password;
     }
 
     if (storeLicense != null) {
@@ -62,7 +57,6 @@ class UserModel extends Equatable {
     String? id,
     String? name,
     String? email,
-    String? password,
     String? avatar,
     String? commercialName,
     String? commercialAccount,
@@ -72,7 +66,6 @@ class UserModel extends Equatable {
       id: id ?? this.id,
       name: name ?? this.name,
       email: email ?? this.email,
-      password: password ?? this.password,
       avatar: avatar ?? this.avatar,
       commercialName: commercialName ?? this.commercialName,
       commercialAccount: commercialAccount ?? this.commercialAccount,
@@ -80,12 +73,28 @@ class UserModel extends Equatable {
     );
   }
 
+  Map<String, dynamic> toMap() => {
+    'name': name,
+    'email': email,
+    'commercial_name': commercialName,
+    'commercial_account': commercialAccount,
+    'store_license_path': storeLicense,
+  };
+
+  factory UserModel.fromMap(Map<String, dynamic> map) => UserModel(
+    name: map['name'] as String? ?? '',
+    email: map['email'] as String? ?? '',
+    avatar: map['avatar'] as String? ?? '',
+    commercialName: map['commercial_name'] as String? ?? '',
+    commercialAccount: map['commercial_account'] as String? ?? '',
+    storeLicense: map['store_license_path'] as String?,
+  );
+
   @override
   List<Object?> get props => [
     id,
     name,
     email,
-    password,
     avatar,
     commercialName,
     commercialAccount,

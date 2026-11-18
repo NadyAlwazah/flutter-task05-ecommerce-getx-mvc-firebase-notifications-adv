@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/validators.dart';
@@ -19,6 +21,7 @@ class SignupFormFields extends StatelessWidget {
     required this.commercialNameController,
     required this.commercialAccountController,
     required this.onPickLicense,
+    required this.storeLicense,
   });
 
   final TextEditingController nameController;
@@ -28,6 +31,8 @@ class SignupFormFields extends StatelessWidget {
   final TextEditingController commercialAccountController;
 
   final VoidCallback onPickLicense;
+
+  final File? storeLicense;
 
   @override
   Widget build(BuildContext context) {
@@ -109,6 +114,10 @@ class SignupFormFields extends StatelessWidget {
             ),
             textInputType: TextInputType.text,
             prefixIcon: const Icon(Icons.storefront_outlined),
+            validator: (value) => Validators.validateRequiredField(
+              value,
+              fieldName: AppStrings.commercialName,
+            ),
           ),
 
           const SizedBox(height: 24),
@@ -125,6 +134,10 @@ class SignupFormFields extends StatelessWidget {
             ),
             textInputType: TextInputType.text,
             prefixIcon: const Icon(Icons.badge_outlined),
+            validator: (value) => Validators.validateRequiredField(
+              value,
+              fieldName: AppStrings.commercialAccount,
+            ),
           ),
 
           const SizedBox(height: 24),
@@ -141,6 +154,18 @@ class SignupFormFields extends StatelessWidget {
               label: const Text(AppStrings.uploadStoreLicense),
             ),
           ),
+          if (storeLicense != null) ...[
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.file(
+                storeLicense!,
+                height: 120,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ],
         ],
       ),
     );

@@ -1,4 +1,6 @@
 class FirestorePaths {
+  FirestorePaths._();
+
   static String user(String userId) => "users/$userId";
   static String users() => "users";
 
