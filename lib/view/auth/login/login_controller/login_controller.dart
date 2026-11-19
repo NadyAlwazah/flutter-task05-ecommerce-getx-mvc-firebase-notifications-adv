@@ -84,7 +84,9 @@ class LoginController extends GetxController with StatusMixin {
 
   Future<void> _sendWelcomeNotification() async {
     try {
-      final fcmToken = await notificationManager.getLatestToken();
+      final fcmToken = await authService.getCurrentUserFcmToken();
+
+      // final fcmToken = await notificationManager.getLatestToken();
 
       if (fcmToken == null || fcmToken.isEmpty) return;
 

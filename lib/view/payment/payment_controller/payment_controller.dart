@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
 import 'package:get/get.dart';
@@ -69,11 +68,12 @@ class PaymentController extends GetxController {
 
   Future<void> _sendOrderConfirmedNotification() async {
     try {
-      final fcmToken = await Get.find<NotificationManager>().getLatestToken();
+      final authService = Get.find<AuthService>();
+      final fcmToken = await authService.getCurrentUserFcmToken();
+      // final fcmToken = await Get.find<NotificationManager>().getLatestToken();
       if (fcmToken == null || fcmToken.isEmpty) return;
 
-      final userName =
-          Get.find<AuthService>().currentUser?.displayName ?? 'User';
+      final userName = authService.currentUser?.displayName ?? 'User';
 
       await notificationSenderServices.sendNotificationToSelectedToken(
         fcToken: fcmToken,

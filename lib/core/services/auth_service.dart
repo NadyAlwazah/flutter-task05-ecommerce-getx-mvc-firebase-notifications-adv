@@ -2,7 +2,9 @@ import 'package:dartz/dartz.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/failure.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_keys.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/firestore_paths.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/extensions/firebase_exception_extension.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:get/get.dart';
 
 import 'storage_service.dart';
@@ -99,5 +101,24 @@ class AuthService extends GetxService {
     } catch (e) {
       return Left(UnknownFailure(message: e.toString()));
     }
+  }
+
+  Future<String?> getCurrentUserFcmToken() async {
+    final userId = currentUser?.uid;
+
+    if (userId == null) return null;
+
+    return getUserFcmToken(userId);
+  }
+
+  Future<String?> getUserFcmToken(String userId) async {
+    final result = await Get.find<FirestoreServices>().getDocument<String?>(
+      path: FirestorePaths.user(userId),
+      builder: (data, documentId) {
+        return data[AppKeys.kFcmToken];
+      },
+    );
+
+    return result.fold((failure) => null, (token) => token);
   }
 }

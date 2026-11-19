@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_keys.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/firestore_paths.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/storage_service.dart';
@@ -65,8 +66,8 @@ class NotificationManager {
 
     try {
       await firestoreServices.setData(
-        path: 'users/${user.uid}',
-        data: {'fcmToken': token},
+        path: FirestorePaths.user(user.uid),
+        data: {AppKeys.kFcmToken: token},
       );
     } catch (e) {
       log('FCM token upload failed: $e');
