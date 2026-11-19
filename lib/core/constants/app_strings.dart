@@ -192,6 +192,9 @@ class AppStrings {
   static const String chooseFromGallery = 'Choose from gallery';
   static const String pickAnExistingPhoto = 'Pick an existing photo';
   static const String uploadStoreLicense = 'Upload Store License';
+  static const String uploadCardImage = 'Upload Card Image';
   static const String chooseHowYouWantToAddYourLicenseImage =
       'Choose how you want to add your license image';
+  static const String chooseHowYouWantToAddYourCardImage =
+      'Choose how you want to add your card image';
 }

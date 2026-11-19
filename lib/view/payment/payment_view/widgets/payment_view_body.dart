@@ -38,7 +38,7 @@ class PaymentViewBody extends StatelessWidget {
 
                 AppGap.h(37),
                 InkWell(
-                  onTap: controller.pickImageFromGallery,
+                  onTap: controller.showCardPicker,
                   child: SvgPicture.asset(AppIcons.cameraSvg),
                 ),
                 AppGap.h(35),

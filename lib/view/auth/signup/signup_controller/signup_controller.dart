@@ -10,6 +10,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/firestore_paths.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/supabase_storage_paths.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/helpful_function/check_internet.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/helpful_function/persist_image.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/helpful_function/pick_image.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/mixins/status_mixin.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
@@ -21,8 +22,6 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/wid
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:path/path.dart' as p;
 
 class SignupController extends GetxController with StatusMixin {
   final AuthService authService;
@@ -166,13 +165,6 @@ class SignupController extends GetxController with StatusMixin {
     storeLicense: storeLicense?.path,
   );
 
-  Future<File> _persistImage(File image) async {
-    final dir = await getApplicationDocumentsDirectory();
-    final ext = p.extension(image.path);
-    final name = SupabaseStoragePaths.storeLicenseName(ext);
-    return image.copy('${dir.path}/$name');
-  }
-
   Future<void> _saveDraftIfOffline([UserModel? draft]) async {
     if (_isLoadingDraft) return;
 
@@ -197,8 +189,11 @@ class SignupController extends GetxController with StatusMixin {
     if (image == null) return;
 
     await storeLicense?.delete(); // احذف الصورة القديمة (إن وجدت)
-    storeLicense = await _persistImage(image);
 
+    storeLicense = await persistImage(
+      image,
+      prefix: AppConstants.storeLicensesBucket,
+    );
     final hasInternet = await checkInternet();
 
     if (!hasInternet) {

@@ -2,11 +2,15 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_constants.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/helpful_function/persist_image.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/helpful_function/pick_image.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/image_picker/image_picker_bottom_sheet.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -22,8 +26,6 @@ class PaymentController extends GetxController {
 
   final formKey = GlobalKey<FormState>();
 
-  final ImagePicker _picker = ImagePicker();
-
   File? cardImage;
 
   @override
@@ -35,16 +37,41 @@ class PaymentController extends GetxController {
     super.onClose();
   }
 
-  Future<void> pickImageFromGallery() async {
-    final XFile? image = await _picker.pickImage(
-      source: ImageSource.gallery,
-      imageQuality: 85,
-    );
+  Future<void> pickCardImage(ImageSource source) async {
+    final image = await pickImage(source);
 
-    if (image != null) {
-      cardImage = File(image.path);
-      update();
+    if (image == null) return;
+
+    final oldImage = cardImage;
+
+    cardImage = await persistImage(image, prefix: AppConstants.storeCardImage);
+
+    try {
+      await oldImage?.delete();
+    } catch (_) {}
+
+    update();
+  }
+
+  void showCardPicker() {
+    Get.bottomSheet(
+      ImagePickerBottomSheet(
+        onSelected: pickCardImage,
+        title: AppStrings.uploadCardImage,
+        subtitle: AppStrings.chooseHowYouWantToAddYourCardImage,
+      ),
+      backgroundColor: Colors.transparent,
+    );
+  }
+
+  Future<void> _clearLocalCardImage() async {
+    try {
+      await cardImage?.delete();
+    } catch (e) {
+      log('Failed to delete local card image: $e');
     }
+
+    cardImage = null;
   }
 
   @override
@@ -62,6 +89,8 @@ class PaymentController extends GetxController {
     await Get.find<CartController>().clearCart();
 
     Get.offAllNamed(AppRoutes.kOrderSuccess);
+
+    await _clearLocalCardImage();
 
     _sendOrderConfirmedNotification();
   }
