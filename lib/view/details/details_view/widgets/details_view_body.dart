@@ -48,7 +48,14 @@ class DetailsViewBody extends StatelessWidget {
 
                         AppGap.h(30),
 
-                        const SizeSelector(),
+                        GetBuilder<ProductDetailsController>(
+                          builder: (controller) {
+                            return SizeSelector(
+                              selectedSize: controller.selectedSize,
+                              onSizeSelected: controller.changeSize,
+                            );
+                          },
+                        ),
 
                         AppGap.h(20),
                       ],
@@ -67,15 +74,6 @@ class DetailsViewBody extends StatelessWidget {
                   text: AppStrings.addToCart,
                   textColor: Colors.white,
                   radius: AppSize.radius56,
-                  // onPressed: () {
-                  //   final detailsController =
-                  //       Get.find<ProductDetailsController>();
-                  //   Get.find<CartController>().addToCart(
-                  //     productModel.id,
-                  //     quantity: detailsController.quantity,
-                  //   );
-                  //   detailsController.resetQuantity();
-                  // },
                   onPressed: () {
                     Get.find<ProductDetailsController>().addProductToCart(
                       productModel.id,

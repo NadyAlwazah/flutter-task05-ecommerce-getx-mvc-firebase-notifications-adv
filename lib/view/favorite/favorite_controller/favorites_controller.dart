@@ -154,7 +154,7 @@ class FavoritesController extends GetxController with StatusMixin {
         .toList();
 
     for (final product in favoriteProducts) {
-      cartController.addToCart(product.id);
+      cartController.addToCart(product.id, size: 'S');
     }
 
     Get.bottomSheet(

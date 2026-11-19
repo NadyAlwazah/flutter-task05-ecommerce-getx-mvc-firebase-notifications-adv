@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 class ProductDetailsController extends GetxController {
   int quantity = 1;
+  String selectedSize = 'S';
 
   void incrementQuantity() {
     quantity++;
@@ -17,13 +18,22 @@ class ProductDetailsController extends GetxController {
   }
 
   void addProductToCart(String productId) {
-    Get.find<CartController>().addToCart(productId, quantity: quantity);
+    Get.find<CartController>().addToCart(
+      productId,
+      size: selectedSize,
+      quantity: quantity,
+    );
 
     resetQuantity();
   }
 
   void resetQuantity() {
     quantity = 1;
+    update();
+  }
+
+  void changeSize(String size) {
+    selectedSize = size;
     update();
   }
 }

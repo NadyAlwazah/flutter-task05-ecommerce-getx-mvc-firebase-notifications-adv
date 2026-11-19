@@ -43,15 +43,22 @@ class CartListView extends StatelessWidget {
                   padding: EdgeInsets.only(bottom: 20.h),
                   child: CartItemCard(
                     product: product,
+                    size: cartItem.size,
                     quantity: cartItem.quantity,
                     onIncrease: () {
-                      cartController.increaseQuantity(product.id);
+                      cartController.increaseQuantity(
+                        product.id,
+                        cartItem.size,
+                      );
                     },
                     onDecrease: () {
-                      cartController.decreaseQuantity(product.id);
+                      cartController.decreaseQuantity(
+                        product.id,
+                        cartItem.size,
+                      );
                     },
                     onRemove: () {
-                      cartController.removeFromCart(product.id);
+                      cartController.removeFromCart(product.id, cartItem.size);
                     },
                   ),
                 );

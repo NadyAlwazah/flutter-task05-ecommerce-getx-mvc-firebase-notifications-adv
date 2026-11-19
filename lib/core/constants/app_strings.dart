@@ -123,6 +123,7 @@ class AppStrings {
   static const String failedToRemoveProduct = 'Failed to remove product';
   static const String cartCleared = 'Cart cleared';
   static const String failedToClearCart = 'Failed to clear cart';
+  static const String size = 'Size';
 
   /// Checkout
   static const String checkout = "Checkout";

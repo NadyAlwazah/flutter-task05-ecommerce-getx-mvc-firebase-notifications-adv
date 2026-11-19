@@ -23,7 +23,7 @@ class CartController extends GetxController with StatusMixin {
 
   String? loadingCartProductId;
 
-  String? updatingQuantityProductId;
+  String? updatingQuantityItemId;
 
   @override
   void onInit() {
@@ -91,7 +91,7 @@ class CartController extends GetxController with StatusMixin {
     if (cartItems.length != before) {
       for (final item in cartItems) {
         await firestoreServices.setData(
-          path: FirestorePaths.cartItem(uid, item.productId),
+          path: FirestorePaths.cartItem(uid, '${item.productId}_${item.size}'),
           data: item.toJson(),
         );
       }
@@ -100,7 +100,11 @@ class CartController extends GetxController with StatusMixin {
     update();
   }
 
-  Future<void> addToCart(String productId, {int quantity = 1}) async {
+  Future<void> addToCart(
+    String productId, {
+    required String size,
+    int quantity = 1,
+  }) async {
     loadingCartProductId = productId;
     update();
 
@@ -112,15 +116,17 @@ class CartController extends GetxController with StatusMixin {
       return;
     }
 
-    final index = cartItems.indexWhere((item) => item.productId == productId);
+    final index = cartItems.indexWhere(
+      (item) => item.productId == productId && item.size == size,
+    );
 
     final newQuantity = index != -1
         ? cartItems[index].quantity + quantity
         : quantity;
 
     final result = await firestoreServices.setData(
-      path: FirestorePaths.cartItem(uid, productId),
-      data: {'productId': productId, 'quantity': newQuantity},
+      path: FirestorePaths.cartItem(uid, '${productId}_$size'),
+      data: {'productId': productId, 'size': size, 'quantity': newQuantity},
     );
 
     result.fold(
@@ -138,7 +144,7 @@ class CartController extends GetxController with StatusMixin {
           cartItems[index].quantity = newQuantity;
         } else {
           cartItems.add(
-            CartItemModel(productId: productId, quantity: quantity),
+            CartItemModel(productId: productId, size: size, quantity: quantity),
           );
         }
 
@@ -155,13 +161,13 @@ class CartController extends GetxController with StatusMixin {
     );
   }
 
-  Future<void> removeFromCart(String productId) async {
+  Future<void> removeFromCart(String productId, String size) async {
     final uid = authService.currentUser?.uid;
 
     if (uid == null) return;
 
     final result = await firestoreServices.deleteData(
-      path: FirestorePaths.cartItem(uid, productId),
+      path: FirestorePaths.cartItem(uid, '${productId}_$size'),
     );
 
     result.fold(
@@ -169,7 +175,9 @@ class CartController extends GetxController with StatusMixin {
         AppSnackbar.error(failure.message);
       },
       (_) {
-        cartItems.removeWhere((item) => item.productId == productId);
+        cartItems.removeWhere(
+          (item) => item.productId == productId && item.size == size,
+        );
 
         AppSnackbar.success(AppStrings.productRemovedFromCart);
 
@@ -178,90 +186,110 @@ class CartController extends GetxController with StatusMixin {
     );
   }
 
-  Future<void> increaseQuantity(String productId) async {
-    if (updatingQuantityProductId == productId) return;
+  Future<void> increaseQuantity(String productId, String size) async {
+    final itemId = '${productId}_$size';
 
-    updatingQuantityProductId = productId;
+    if (updatingQuantityItemId == itemId) return;
+
+    updatingQuantityItemId = itemId;
 
     final uid = authService.currentUser?.uid;
 
     if (uid == null) {
-      updatingQuantityProductId = null;
+      updatingQuantityItemId = null;
       return;
     }
 
-    final item = cartItems.firstWhere((item) => item.productId == productId);
+    final item = cartItems.firstWhere(
+      (item) => item.productId == productId && item.size == size,
+    );
 
     final result = await firestoreServices.setData(
-      path: FirestorePaths.cartItem(uid, productId),
-      data: {'productId': productId, 'quantity': item.quantity + 1},
+      path: FirestorePaths.cartItem(uid, '${productId}_$size'),
+      data: {
+        'productId': productId,
+        'size': size,
+        'quantity': item.quantity + 1,
+      },
     );
 
     result.fold(
       (failure) {
-        updatingQuantityProductId = null;
+        updatingQuantityItemId = null;
 
         changeStatus(failure.toStatusClass());
       },
       (_) {
         item.quantity++;
 
-        updatingQuantityProductId = null;
+        updatingQuantityItemId = null;
 
         update();
       },
     );
   }
 
-  Future<void> decreaseQuantity(String productId) async {
-    if (updatingQuantityProductId == productId) return;
+  Future<void> decreaseQuantity(String productId, String size) async {
+    final itemId = '${productId}_$size';
 
-    updatingQuantityProductId = productId;
+    if (updatingQuantityItemId == itemId) return;
+
+    updatingQuantityItemId = itemId;
 
     final uid = authService.currentUser?.uid;
 
     if (uid == null) {
-      updatingQuantityProductId = null;
+      updatingQuantityItemId = null;
       return;
     }
 
-    final item = cartItems.firstWhere((item) => item.productId == productId);
+    final item = cartItems.firstWhere(
+      (item) => item.productId == productId && item.size == size,
+    );
 
     if (item.quantity <= 1) {
-      updatingQuantityProductId = null;
+      updatingQuantityItemId = null;
 
-      await removeFromCart(productId);
+      await removeFromCart(productId, size);
 
       return;
     }
 
     final result = await firestoreServices.setData(
-      path: FirestorePaths.cartItem(uid, productId),
-      data: {'productId': productId, 'quantity': item.quantity - 1},
+      path: FirestorePaths.cartItem(uid, '${productId}_$size'),
+      data: {
+        'productId': productId,
+        'size': size,
+        'quantity': item.quantity - 1,
+      },
     );
 
     result.fold(
       (failure) {
-        updatingQuantityProductId = null;
+        updatingQuantityItemId = null;
 
         changeStatus(failure.toStatusClass());
       },
       (_) {
         item.quantity--;
 
-        updatingQuantityProductId = null;
+        updatingQuantityItemId = null;
 
         update();
       },
     );
   }
 
-  bool isInCart(String productId) {
-    return cartItems.any((item) => item.productId == productId);
+  bool isInCart(String productId, String size) {
+    return cartItems.any(
+      (item) => item.productId == productId && item.size == size,
+    );
   }
 
-  int getQuantity(String productId) {
-    final index = cartItems.indexWhere((item) => item.productId == productId);
+  int getQuantity(String productId, String size) {
+    final index = cartItems.indexWhere(
+      (item) => item.productId == productId && item.size == size,
+    );
 
     if (index == -1) return 0;
 
@@ -277,7 +305,7 @@ class CartController extends GetxController with StatusMixin {
 
     for (final item in items) {
       await firestoreServices.deleteData(
-        path: FirestorePaths.cartItem(uid, item.productId),
+        path: FirestorePaths.cartItem(uid, '${item.productId}_${item.size}'),
       );
     }
 

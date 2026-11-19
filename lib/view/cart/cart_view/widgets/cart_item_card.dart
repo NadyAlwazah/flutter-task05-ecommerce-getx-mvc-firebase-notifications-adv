@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_colors.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_gap.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_size.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/styles.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/product_model.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/details/details_view/widgets/quantity_selector.dart';
@@ -18,6 +19,7 @@ class CartItemCard extends StatelessWidget {
     required this.onIncrease,
     required this.onDecrease,
     required this.onRemove,
+    required this.size,
   });
 
   final ProductModel product;
@@ -25,6 +27,7 @@ class CartItemCard extends StatelessWidget {
   final VoidCallback onIncrease;
   final VoidCallback onDecrease;
   final VoidCallback onRemove;
+  final String size;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +86,13 @@ class CartItemCard extends StatelessWidget {
                               letterSpacing: 1,
                             ),
                           ),
+                          Text(
+                            '${AppStrings.size}: $size',
 
+                            style: Styles.textStyle12W500Lato.copyWith(
+                              color: Colors.teal,
+                            ),
+                          ),
                           AppGap.h(23),
 
                           ProductPriceText(

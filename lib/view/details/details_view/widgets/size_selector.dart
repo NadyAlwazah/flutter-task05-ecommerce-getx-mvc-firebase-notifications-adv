@@ -6,19 +6,15 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/styles.dart';
 
-class SizeSelector extends StatefulWidget {
-  final Function(String size)? onSizeSelected;
+class SizeSelector extends StatelessWidget {
+  final String selectedSize;
+  final ValueChanged<String> onSizeSelected;
 
-  const SizeSelector({super.key, this.onSizeSelected});
-
-  @override
-  State<SizeSelector> createState() => _SizeSelectorState();
-}
-
-class _SizeSelectorState extends State<SizeSelector> {
-  final List<String> sizes = ['S', 'M', 'L', 'XL', 'XXL'];
-
-  String selectedSize = 'S';
+  const SizeSelector({
+    super.key,
+    required this.selectedSize,
+    required this.onSizeSelected,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -30,17 +26,11 @@ class _SizeSelectorState extends State<SizeSelector> {
         AppGap.h(5),
 
         Row(
-          children: sizes.map((size) {
-            final bool isSelected = selectedSize == size;
+          children: ['S', 'M', 'L', 'XL', 'XXL'].map((size) {
+            final isSelected = selectedSize == size;
 
             return GestureDetector(
-              onTap: () {
-                setState(() {
-                  selectedSize = size;
-                });
-
-                widget.onSizeSelected?.call(size);
-              },
+              onTap: () => onSizeSelected(size),
               child: Container(
                 width: 48.r,
                 height: 48.r,
@@ -62,7 +52,6 @@ class _SizeSelectorState extends State<SizeSelector> {
                         ),
                       ),
                     ),
-
                     if (isSelected)
                       Positioned(
                         top: 0,
