@@ -33,7 +33,7 @@ class InitializeBinding extends Bindings {
     );
 
     Get.put(NotificationService(), permanent: true);
-    Get.put(NotificationSenderServices(), permanent: true);
+    Get.lazyPut(() => NotificationSenderServices(), fenix: true);
 
     await _initializeNotifications();
   }
@@ -55,8 +55,8 @@ class InitializeBinding extends Bindings {
   static Future<void> _initializeSupabase() async {
     try {
       await Supabase.initialize(
-        publishableKey: 'sb_publishable_wKihjdkInFP0UlbrIyXvzg_DBtPSA8M',
-        url: 'https://watkkituegduzyvzdeth.supabase.co',
+        publishableKey: 'sb_publishable_wKihjdkInFP0UlbrIyXvzg_DBtPSA8M', //!
+        url: 'https://watkkituegduzyvzdeth.supabase.co', //!
       );
 
       debugPrint('Supabase Initialized');

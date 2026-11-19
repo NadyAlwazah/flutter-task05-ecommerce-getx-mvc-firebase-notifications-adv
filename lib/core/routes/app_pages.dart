@@ -1,3 +1,5 @@
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/bindings/cart_binding.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/bindings/favorite_binding.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/bindings/home_binding.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
@@ -105,11 +107,19 @@ class AppPages {
       name: AppRoutes.kDetails,
       page: () => DetailsView(productModel: Get.arguments),
       binding: BindingsBuilder(() {
+        //! Registered in both Home and Details because Details can be opened directly from notifications.
+        CartBinding().dependencies();
+        FavoritesBinding().dependencies();
         Get.lazyPut<ProductDetailsController>(() => ProductDetailsController());
       }),
     ),
 
-    GetPage(name: AppRoutes.kCart, page: () => const CartView()),
+    GetPage(
+      name: AppRoutes.kCart,
+      page: () => const CartView(),
+      // Registered in both Home and Details because Details can be opened directly from notifications.
+      binding: CartBinding(),
+    ),
 
     GetPage(
       name: AppRoutes.kPayment,
@@ -128,6 +138,11 @@ class AppPages {
       page: () => const OrderSuccessView(),
     ),
     GetPage(name: AppRoutes.kOrderFailed, page: () => const OrderFailedView()),
-    GetPage(name: AppRoutes.kFavorites, page: () => const FavoriteView()),
+    GetPage(
+      name: AppRoutes.kFavorites,
+      page: () => const FavoriteView(),
+      //! Registered in both Home and Details because Details can be opened directly from notifications.
+      binding: FavoritesBinding(),
+    ),
   ];
 }
