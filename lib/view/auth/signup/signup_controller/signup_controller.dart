@@ -180,7 +180,7 @@ class SignupController extends GetxController with StatusMixin {
   void _onFieldChanged() {
     _draftTimer?.cancel();
 
-    _draftTimer = Timer(const Duration(seconds: 1), () => _saveDraftIfOffline);
+    _draftTimer = Timer(const Duration(seconds: 1), _saveDraftIfOffline);
   }
 
   Future<void> pickStoreLicense(ImageSource source) async {

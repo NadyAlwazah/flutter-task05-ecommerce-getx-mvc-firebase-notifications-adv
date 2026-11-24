@@ -50,3 +50,6 @@ app.*.map.json
 
 # Firebase Admin SDK
 lib/core/constants/firebase_service_account.dart
+
+#
+env.json

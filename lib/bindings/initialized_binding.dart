@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/config/env.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
@@ -55,11 +56,12 @@ class InitializeBinding extends Bindings {
   static Future<void> _initializeSupabase() async {
     try {
       await Supabase.initialize(
-        publishableKey: 'sb_publishable_wKihjdkInFP0UlbrIyXvzg_DBtPSA8M', //!
-        url: 'https://watkkituegduzyvzdeth.supabase.co', //!
+        publishableKey: Env.supabaseKey,
+        url: Env.supabaseUrl,
       );
 
       debugPrint('Supabase Initialized');
+      debugPrint('URL empty? ${Env.supabaseUrl.isEmpty}');
     } catch (e, s) {
       debugPrint('Supabase Error: $e');
       debugPrintStack(stackTrace: s);

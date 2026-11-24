@@ -39,7 +39,7 @@ class AppDatabase {
         email TEXT ,
         commercial_name TEXT ,
         commercial_account TEXT ,
-        store_license_path TEXT ,
+        store_license_path TEXT 
       )
     ''');
   }
