@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
 
@@ -9,15 +10,20 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/security/native_security_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/image_picker/image_picker_bottom_sheet.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 class PaymentController extends GetxController {
   final NotificationSenderServices notificationSenderServices;
-
-  PaymentController({required this.notificationSenderServices});
+  final NativeSecurityService nativeSecurityService;
+  PaymentController({
+    required this.notificationSenderServices,
+    required this.nativeSecurityService,
+  });
 
   final nameController = TextEditingController();
   final cardNumberController = TextEditingController();
@@ -27,6 +33,8 @@ class PaymentController extends GetxController {
   final formKey = GlobalKey<FormState>();
 
   File? cardImage;
+
+  bool isCheckingSecurity = false;
 
   @override
   void onClose() {
@@ -84,15 +92,40 @@ class PaymentController extends GetxController {
   }
 
   Future<void> confirmOrderAndNotify() async {
-    if (!formKey.currentState!.validate()) return;
+    if (isCheckingSecurity) return;
+    if (!(formKey.currentState?.validate() ?? false)) return;
 
-    await Get.find<CartController>().clearCart();
+    isCheckingSecurity = true;
+    update();
 
-    Get.offAllNamed(AppRoutes.kOrderSuccess);
+    try {
+      //  فحص الأمان قبل الدفع
+      final isRooted = await nativeSecurityService.isDeviceRooted();
+      log('🔐 Root check result: $isRooted');
 
-    await _clearLocalCardImage();
+      if (isRooted) {
+        AppSnackbar.error(
+          title: AppStrings.securityAlertTitle,
+          message: AppStrings.paymentBlockedRootedDevice,
+        );
+        return;
+      }
 
-    _sendOrderConfirmedNotification();
+      //  الجهاز آمن: إكمال الدفع
+      await Get.find<CartController>().clearCart();
+      await _clearLocalCardImage();
+      unawaited(_sendOrderConfirmedNotification());
+      Get.offAllNamed(AppRoutes.kOrderSuccess);
+    } catch (e) {
+      log('Payment failed: $e');
+      AppSnackbar.error(
+        title: AppStrings.paymentFailedTitle,
+        message: AppStrings.paymentFailedMessage,
+      );
+    } finally {
+      isCheckingSecurity = false;
+      if (!isClosed) update();
+    }
   }
 
   Future<void> _sendOrderConfirmedNotification() async {

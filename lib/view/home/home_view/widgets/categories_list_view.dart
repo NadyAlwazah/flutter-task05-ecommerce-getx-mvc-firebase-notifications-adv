@@ -33,7 +33,7 @@ class CategoriesListView extends StatelessWidget {
 
         if (controller.status == StatusClass.success) {
           return SizedBox(
-            height: 35.h,
+            height: 37.h,
             child: Stack(
               children: [
                 Positioned(

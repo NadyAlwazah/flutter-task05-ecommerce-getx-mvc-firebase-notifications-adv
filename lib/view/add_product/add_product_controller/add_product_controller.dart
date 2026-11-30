@@ -35,7 +35,7 @@ class AddProductController extends GetxController with StatusMixin {
     if (!formKey.currentState!.validate()) return;
 
     if (selectedCategory == null) {
-      AppSnackbar.error('Please select a category');
+      AppSnackbar.error(message: AppStrings.pleaseSelectCategory);
       return;
     }
 
@@ -64,7 +64,7 @@ class AddProductController extends GetxController with StatusMixin {
 
         changeStatus(failure.toStatusClass());
 
-        AppSnackbar.error(failure.message);
+        AppSnackbar.error(message: failure.message);
       },
       (_) {
         titleController.clear();
@@ -80,7 +80,7 @@ class AddProductController extends GetxController with StatusMixin {
 
         Get.back(result: true);
 
-        AppSnackbar.success(AppStrings.addProductSuccess);
+        AppSnackbar.success(message: AppStrings.addProductSuccess);
       },
     );
   }

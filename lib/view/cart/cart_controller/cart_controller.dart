@@ -133,7 +133,7 @@ class CartController extends GetxController with StatusMixin {
       (failure) {
         loadingCartProductId = null;
 
-        AppSnackbar.error(failure.message);
+        AppSnackbar.error(message: failure.message);
 
         update();
       },
@@ -151,7 +151,7 @@ class CartController extends GetxController with StatusMixin {
         loadingCartProductId = null;
 
         AppSnackbar.success(
-          isAlreadyInCart
+          message: isAlreadyInCart
               ? AppStrings.productQuantityUpdated
               : AppStrings.productAddedToCart,
         );
@@ -172,14 +172,14 @@ class CartController extends GetxController with StatusMixin {
 
     result.fold(
       (failure) {
-        AppSnackbar.error(failure.message);
+        AppSnackbar.error(message: failure.message);
       },
       (_) {
         cartItems.removeWhere(
           (item) => item.productId == productId && item.size == size,
         );
 
-        AppSnackbar.success(AppStrings.productRemovedFromCart);
+        AppSnackbar.success(message: AppStrings.productRemovedFromCart);
 
         update();
       },

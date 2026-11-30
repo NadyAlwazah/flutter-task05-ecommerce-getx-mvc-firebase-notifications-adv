@@ -89,7 +89,7 @@ class SignupController extends GetxController with StatusMixin {
     if (!formKey.currentState!.validate()) return;
 
     if (storeLicense == null) {
-      AppSnackbar.error(AppStrings.pleaseUploadStoreLicense);
+      AppSnackbar.error(message: AppStrings.pleaseUploadStoreLicense);
       return;
     }
 
@@ -132,7 +132,7 @@ class SignupController extends GetxController with StatusMixin {
 
     changeStatus(StatusClass.success);
     Get.back();
-    AppSnackbar.success(AppStrings.signupSuccess);
+    AppSnackbar.success(message: AppStrings.signupSuccess);
   }
 
   Future<void> _loadDraft() async {
@@ -217,7 +217,7 @@ class SignupController extends GetxController with StatusMixin {
   Future<void> _saveDraftOffline() async {
     await draftDao.saveDraft(currentUserDraft);
     changeStatus(StatusClass.init);
-    AppSnackbar.success(AppStrings.dataSavedLocally);
+    AppSnackbar.success(message: AppStrings.dataSavedLocally);
   }
 
   Future<UserCredential?> _createAccount() async {
@@ -275,7 +275,7 @@ class SignupController extends GetxController with StatusMixin {
 
   void _handleFailure(String message) {
     changeStatus(StatusClass.getAnotherError(message: message));
-    AppSnackbar.error(message);
+    AppSnackbar.error(message: message);
     log(message);
   }
 

@@ -126,14 +126,14 @@ class HomeController extends GetxController with StatusMixin {
 
     result.fold(
       (failure) {
-        AppSnackbar.error(failure.message);
+        AppSnackbar.error(message: failure.message);
       },
       (_) {
         allProducts.removeWhere((product) => product.id == productId);
 
         _applyFilter();
 
-        AppSnackbar.success('Product deleted successfully');
+        AppSnackbar.success(message: AppStrings.productDeletedSuccessfully);
       },
     );
   }

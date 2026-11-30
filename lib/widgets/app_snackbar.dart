@@ -4,20 +4,20 @@ import 'package:get/get.dart';
 class AppSnackbar {
   AppSnackbar._();
 
-  static void success(String message) {
-    _show(title: 'Success', message: message, backgroundColor: Colors.green);
+  static void success({String title = 'Success', required String message}) {
+    _show(title: title, message: message, backgroundColor: Colors.green);
   }
 
-  static void error(String message) {
-    _show(title: 'Error', message: message, backgroundColor: Colors.red);
+  static void error({String title = 'Error', required String message}) {
+    _show(title: title, message: message, backgroundColor: Colors.red);
   }
 
-  static void warning(String message) {
-    _show(title: 'Warning', message: message, backgroundColor: Colors.orange);
+  static void warning({String title = 'Warning', required String message}) {
+    _show(title: title, message: message, backgroundColor: Colors.orange);
   }
 
-  static void info(String message) {
-    _show(title: 'Info', message: message, backgroundColor: Colors.blue);
+  static void info({String title = 'Info', required String message}) {
+    _show(title: title, message: message, backgroundColor: Colors.blue);
   }
 
   static void _show({

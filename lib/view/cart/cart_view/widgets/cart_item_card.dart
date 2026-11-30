@@ -93,7 +93,7 @@ class CartItemCard extends StatelessWidget {
                               color: Colors.teal,
                             ),
                           ),
-                          AppGap.h(23),
+                          AppGap.h(22),
 
                           ProductPriceText(
                             price: product.price,

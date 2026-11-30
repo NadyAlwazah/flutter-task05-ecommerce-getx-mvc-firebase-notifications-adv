@@ -63,7 +63,7 @@ class LoginController extends GetxController with StatusMixin {
       (failure) async {
         changeStatus(StatusClass.getAnotherError(message: failure.message));
 
-        AppSnackbar.error(failure.message);
+        AppSnackbar.error(message: failure.message);
 
         log(failure.message);
       },

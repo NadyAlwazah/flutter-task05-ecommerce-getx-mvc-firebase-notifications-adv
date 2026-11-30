@@ -87,6 +87,7 @@ class AppStrings {
   static const delete = 'Delete';
   static const somethingWentWrong = 'Something went wrong';
   static const usd = ' USD';
+  static const productDeletedSuccessfully = 'Product deleted successfully';
 
   /// Drawer
   static const String orders = 'Orders';
@@ -98,11 +99,15 @@ class AppStrings {
   static const String help = 'Help';
   static const String about = 'About';
   static const String logOut = 'Log Out';
+  static const String paymentFailedTitle = 'Payment Failed';
+  static const String paymentFailedMessage =
+      'Something went wrong while processing your payment. Please try again.';
 
   /// Add product
   static const String addProduct = "Add Product";
   static const String addProductSuccess = 'Product added successfully';
   static const String category = 'Category';
+  static const String pleaseSelectCategory = 'Please select a category';
 
   /// Details
   static const String selectSize = 'SELECT SIZE';
@@ -136,6 +141,10 @@ class AppStrings {
       'By placing an order you agree to our\nTerms And Conditions';
 
   static const String pickDiscount = "Pick discount";
+
+  static const String securityAlertTitle = 'Security Alert';
+  static const String paymentBlockedRootedDevice =
+      'Payment blocked: your device is rooted and not secure.';
 
   /// Add Card
   static const String creditDebitCard = 'Credit / Debit card';

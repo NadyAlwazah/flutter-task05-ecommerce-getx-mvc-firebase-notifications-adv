@@ -52,7 +52,10 @@ class PaymentViewBody extends StatelessWidget {
 
                 AppGap.h(25),
                 CustomButton(
-                  onPressed: controller.confirmOrderAndNotify,
+                  onPressed: controller.isCheckingSecurity
+                      ? null
+                      : controller.confirmOrderAndNotify,
+                  isLoading: controller.isCheckingSecurity,
                   radius: AppSize.radius56,
                   text: AppStrings.useThisCard,
                   textColor: Colors.white,

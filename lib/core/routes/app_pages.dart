@@ -6,6 +6,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/security/native_security_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/supabase_storage_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/data/account_draft_dao.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/welcome/welcome_view/welcome_view.dart';
@@ -117,20 +118,22 @@ class AppPages {
     GetPage(
       name: AppRoutes.kCart,
       page: () => const CartView(),
-      // Registered in both Home and Details because Details can be opened directly from notifications.
+      //! Registered in both Home and Details because Details can be opened directly from notifications.
       binding: CartBinding(),
     ),
 
     GetPage(
       name: AppRoutes.kPayment,
       page: () => const PaymentView(),
-      binding: BindingsBuilder(
-        () => Get.lazyPut(
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => NativeSecurityService());
+        Get.lazyPut(
           () => PaymentController(
             notificationSenderServices: Get.find<NotificationSenderServices>(),
+            nativeSecurityService: Get.find<NativeSecurityService>(),
           ),
-        ),
-      ),
+        );
+      }),
     ),
 
     GetPage(
