@@ -5,4 +5,6 @@ class AppConstants {
 
   static const String storeLicensesBucket = 'store_licenses';
   static const String storeCardImage = 'card_image';
+
+  static const String productsBucket = 'products';
 }

@@ -27,7 +27,8 @@ class AddProductViewBody extends StatelessWidget {
                     titleController: controller.titleController,
                     descriptionController: controller.descriptionController,
                     priceController: controller.priceController,
-                    imageController: controller.imageController,
+                    onPickImage: controller.showImagePicker,
+                    imageProduct: controller.imageProduct,
                   ),
 
                   const SizedBox(height: 16),

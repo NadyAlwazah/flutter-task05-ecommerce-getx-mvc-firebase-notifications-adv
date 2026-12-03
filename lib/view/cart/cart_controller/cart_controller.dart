@@ -124,9 +124,15 @@ class CartController extends GetxController with StatusMixin {
         ? cartItems[index].quantity + quantity
         : quantity;
 
+    final cartItem = CartItemModel(
+      productId: productId,
+      size: size,
+      quantity: newQuantity,
+    );
+
     final result = await firestoreServices.setData(
       path: FirestorePaths.cartItem(uid, '${productId}_$size'),
-      data: {'productId': productId, 'size': size, 'quantity': newQuantity},
+      data: cartItem.toJson(),
     );
 
     result.fold(
@@ -204,13 +210,15 @@ class CartController extends GetxController with StatusMixin {
       (item) => item.productId == productId && item.size == size,
     );
 
+    final cartItem = CartItemModel(
+      productId: productId,
+      size: size,
+      quantity: item.quantity + 1,
+    );
+
     final result = await firestoreServices.setData(
       path: FirestorePaths.cartItem(uid, '${productId}_$size'),
-      data: {
-        'productId': productId,
-        'size': size,
-        'quantity': item.quantity + 1,
-      },
+      data: cartItem.toJson(),
     );
 
     result.fold(
@@ -255,13 +263,15 @@ class CartController extends GetxController with StatusMixin {
       return;
     }
 
+    final cartItem = CartItemModel(
+      productId: productId,
+      size: size,
+      quantity: item.quantity - 1,
+    );
+
     final result = await firestoreServices.setData(
       path: FirestorePaths.cartItem(uid, '${productId}_$size'),
-      data: {
-        'productId': productId,
-        'size': size,
-        'quantity': item.quantity - 1,
-      },
+      data: cartItem.toJson(),
     );
 
     result.fold(

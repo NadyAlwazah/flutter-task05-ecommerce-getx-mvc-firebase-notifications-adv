@@ -88,9 +88,14 @@ class AppPages {
       name: AppRoutes.kAddProduct,
       page: () => const AddProductView(),
       binding: BindingsBuilder(() {
+        Get.lazyPut<SupabaseStorageService>(
+          () => SupabaseStorageService(),
+          fenix: true,
+        );
         Get.lazyPut<AddProductController>(
           () => AddProductController(
             firestoreServices: Get.find<FirestoreServices>(),
+            storageService: Get.find<SupabaseStorageService>(),
           ),
         );
       }),

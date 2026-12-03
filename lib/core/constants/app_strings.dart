@@ -108,6 +108,7 @@ class AppStrings {
   static const String addProductSuccess = 'Product added successfully';
   static const String category = 'Category';
   static const String pleaseSelectCategory = 'Please select a category';
+  static const String pleaseUploadProductImage = 'Please upload product image';
 
   /// Details
   static const String selectSize = 'SELECT SIZE';
@@ -205,6 +206,9 @@ class AppStrings {
   static const String uploadCardImage = 'Upload Card Image';
   static const String chooseHowYouWantToAddYourLicenseImage =
       'Choose how you want to add your license image';
+  static const String uploadProductImage = 'Upload Product Image';
+  static const String chooseHowYouWantToAddYourProductImage =
+      'Choose how you want to add your product image';
   static const String chooseHowYouWantToAddYourCardImage =
       'Choose how you want to add your card image';
 }

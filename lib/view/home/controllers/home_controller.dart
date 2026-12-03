@@ -7,6 +7,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/extensions/failure_extension.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/mixins/status_mixin.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/supabase_storage_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/product_model.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
@@ -14,8 +15,11 @@ import 'package:get/get.dart';
 
 class HomeController extends GetxController with StatusMixin {
   final FirestoreServices firestoreServices;
-
-  HomeController({required this.firestoreServices});
+  final SupabaseStorageService storageService;
+  HomeController({
+    required this.firestoreServices,
+    required this.storageService,
+  });
 
   // Categories
   List<String> categories = [];
@@ -119,17 +123,21 @@ class HomeController extends GetxController with StatusMixin {
     update();
   }
 
-  Future<void> deleteProduct(String productId) async {
+  Future<void> deleteProduct(ProductModel product) async {
     final result = await firestoreServices.deleteData(
-      path: '${FirestorePaths.products}/$productId',
+      path: '${FirestorePaths.products}/${product.id}',
     );
 
+    await storageService.deleteImage(
+      bucket: AppConstants.productsBucket,
+      path: product.imagePath,
+    );
     result.fold(
       (failure) {
         AppSnackbar.error(message: failure.message);
       },
       (_) {
-        allProducts.removeWhere((product) => product.id == productId);
+        allProducts.removeWhere((item) => product.id == item.id);
 
         _applyFilter();
 

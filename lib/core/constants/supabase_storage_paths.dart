@@ -8,4 +8,7 @@ class SupabaseStoragePaths {
 
   static String storeLicenseName(String ext) =>
       'license_${DateTime.now().millisecondsSinceEpoch}$ext';
+
+  static String productImage(String productId, String filePath) =>
+      'products/$productId${p.extension(filePath)}';
 }

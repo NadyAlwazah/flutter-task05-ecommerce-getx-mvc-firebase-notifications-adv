@@ -70,7 +70,7 @@ class ProductsGridView extends StatelessWidget {
                   btnOkText: AppStrings.delete,
                   btnCancelOnPress: () {},
                   btnOkOnPress: () {
-                    controller.deleteProduct(product.id);
+                    controller.deleteProduct(product);
                   },
                 ).show();
               },

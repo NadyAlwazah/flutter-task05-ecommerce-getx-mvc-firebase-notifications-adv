@@ -9,6 +9,7 @@ class ProductModel extends Equatable {
   final String category;
   final String image;
   final String creationAt;
+  final String imagePath;
 
   const ProductModel({
     required this.id,
@@ -18,6 +19,7 @@ class ProductModel extends Equatable {
     required this.category,
     required this.image,
     required this.creationAt,
+    required this.imagePath,
   });
 
   factory ProductModel.fromFirestore(
@@ -31,6 +33,7 @@ class ProductModel extends Equatable {
       description: json['description'] ?? '',
       category: json['category'] ?? '',
       image: json['image'] ?? '',
+      imagePath: json['imagePath'] ?? '',
       creationAt: json['creationAt'] ?? '',
     );
   }
@@ -43,6 +46,7 @@ class ProductModel extends Equatable {
       description: json['description'] ?? '',
       category: json['category'] ?? '',
       image: json['image'] ?? '',
+      imagePath: json['imagePath'] ?? '',
       creationAt: json['creationAt'] ?? '',
     );
   }
@@ -55,6 +59,7 @@ class ProductModel extends Equatable {
       'description': description,
       'category': category,
       'image': image,
+      'imagePath': imagePath,
       'creationAt': creationAt,
     };
   }
@@ -67,6 +72,7 @@ class ProductModel extends Equatable {
     description,
     category,
     image,
+    imagePath,
     creationAt,
   ];
 }

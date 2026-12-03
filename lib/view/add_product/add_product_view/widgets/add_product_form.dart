@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/validators.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_colors.dart';
@@ -11,14 +13,16 @@ class AddProductForm extends StatelessWidget {
     required this.titleController,
     required this.descriptionController,
     required this.priceController,
-    required this.imageController,
+    this.imageProduct,
+    required this.onPickImage,
   });
 
   final TextEditingController titleController;
   final TextEditingController descriptionController;
   final TextEditingController priceController;
-  final TextEditingController imageController;
 
+  final VoidCallback onPickImage;
+  final File? imageProduct;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -75,16 +79,26 @@ class AddProductForm extends StatelessWidget {
         const FormLabel(text: AppStrings.imageUrl),
         const SizedBox(height: 8),
 
-        CustomTextFormField(
-          controller: imageController,
-          hintText: AppStrings.hintImageUrl,
-          textInputType: TextInputType.url,
-          validator: (value) => Validators.validateRequiredField(
-            value,
-            fieldName: AppStrings.imageUrl,
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            onPressed: onPickImage,
+            icon: const Icon(Icons.upload_file),
+            label: const Text(AppStrings.uploadProductImage),
           ),
-          borderColor: AppColors.border,
         ),
+        if (imageProduct != null) ...[
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.file(
+              imageProduct!,
+              height: 120,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+          ),
+        ],
       ],
     );
   }
