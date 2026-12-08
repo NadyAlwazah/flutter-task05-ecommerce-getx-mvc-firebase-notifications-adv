@@ -11,7 +11,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/product_model.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_loader.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/custom_svg_icon.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/product_price_text.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/live_product_price.dart';
 import 'package:get/get.dart';
 
 class ProductCard extends StatelessWidget {
@@ -106,10 +106,9 @@ class ProductCard extends StatelessWidget {
           ),
 
           AppGap.h4,
-
           Center(
-            child: ProductPriceText(
-              price: productModel.price,
+            child: LiveProductPrice(
+              product: productModel,
               color: AppColors.secondText,
             ),
           ),

@@ -3,8 +3,10 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/bin
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/supabase_storage_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/websocket_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/home_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/profile_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/price_socket_controller.dart';
 import 'package:get/get.dart';
 
 class HomeBinding extends Bindings {
@@ -14,10 +16,18 @@ class HomeBinding extends Bindings {
       () => SupabaseStorageService(),
       fenix: true,
     );
+    Get.lazyPut<WebSocketService>(() => WebSocketService(), fenix: true);
+    Get.lazyPut<PriceSocketController>(
+      () =>
+          PriceSocketController(webSocketService: Get.find<WebSocketService>()),
+      fenix: true,
+    );
+
     Get.lazyPut(
       () => HomeController(
         firestoreServices: Get.find<FirestoreServices>(),
         storageService: Get.find<SupabaseStorageService>(),
+        priceSocketController: Get.find<PriceSocketController>(),
       ),
     );
 

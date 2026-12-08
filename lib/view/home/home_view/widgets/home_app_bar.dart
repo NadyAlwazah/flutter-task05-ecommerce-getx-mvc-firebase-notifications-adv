@@ -10,6 +10,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/widgets/icon_with_badge.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/widgets/connection_status_icon.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/custom_svg_icon.dart';
 import 'package:get/get.dart';
 
@@ -30,9 +31,23 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         padding: AppPadding.h30,
         child: Row(
           children: [
-            Text(AppStrings.appName, style: Styles.textStyle24W900Lato),
-
-            const Spacer(),
+            Expanded(
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      AppStrings.appName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Styles.textStyle24W900Lato,
+                    ),
+                  ),
+                  SizedBox(width: 6.w),
+                  const ConnectionStatusIcon(),
+                  SizedBox(width: 6.w),
+                ],
+              ),
+            ),
 
             IconWithBadge(
               count: 5,

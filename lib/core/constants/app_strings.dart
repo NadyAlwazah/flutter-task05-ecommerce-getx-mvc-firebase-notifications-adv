@@ -211,4 +211,18 @@ class AppStrings {
       'Choose how you want to add your product image';
   static const String chooseHowYouWantToAddYourCardImage =
       'Choose how you want to add your card image';
+
+  /// Control Panel
+  static const String status = "Status";
+  static const String server = "Server";
+  static const String lastUpdate = 'Last update';
+  static const String autoReconnect = 'Auto reconnect';
+  static const String connect = 'Connect';
+  static const String disconnect = 'Disconnect';
+  static const String waitingForUpdate = 'Waiting for update...';
+  static const String updated = "Updated";
+  static const String live = 'Live';
+  static const String connecting = 'Connecting...';
+  static const String reconnecting = 'Reconnecting...';
+  static const String offline = 'Offline';
 }

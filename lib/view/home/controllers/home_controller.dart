@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dartz/dartz.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/failure.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/classes/status_class.dart';
@@ -10,15 +12,18 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/supabase_storage_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/product_model.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/price_socket_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:get/get.dart';
 
 class HomeController extends GetxController with StatusMixin {
   final FirestoreServices firestoreServices;
   final SupabaseStorageService storageService;
+  final PriceSocketController priceSocketController;
   HomeController({
     required this.firestoreServices,
     required this.storageService,
+    required this.priceSocketController,
   });
 
   // Categories
@@ -39,12 +44,23 @@ class HomeController extends GetxController with StatusMixin {
   @override
   void onInit() {
     super.onInit();
+
+    //! connectWebSocket();
     getHomeData();
+  }
+
+  @override
+  void onClose() {
+    //! _closeSocket();
+    super.onClose();
   }
 
   // Load Data
   Future<void> getHomeData() async {
     changeStatus(StatusClass.isLoading);
+
+    //! livePrices.clear();
+    //! lastSocketUpdate.value = null;
 
     // نبدأ الطلبين معاً (بالتوازي)
     final categoriesFuture = getCategories();
@@ -69,6 +85,9 @@ class HomeController extends GetxController with StatusMixin {
       ...categoriesResult.getOrElse(() => []),
     ];
     allProducts = productsResult.getOrElse(() => []);
+
+    //! _sendProductIds();
+    priceSocketController.subscribe(allProducts.map((e) => e.id));
 
     selectedIndex = 0;
 
@@ -128,15 +147,18 @@ class HomeController extends GetxController with StatusMixin {
       path: '${FirestorePaths.products}/${product.id}',
     );
 
-    await storageService.deleteImage(
-      bucket: AppConstants.productsBucket,
-      path: product.imagePath,
-    );
     result.fold(
       (failure) {
         AppSnackbar.error(message: failure.message);
       },
-      (_) {
+      (_) async {
+        await storageService.deleteImage(
+          bucket: AppConstants.productsBucket,
+          path: product.imagePath,
+        );
+        //! livePrices.remove(product.id);
+        priceSocketController.unsubscribe(product.id);
+
         allProducts.removeWhere((item) => product.id == item.id);
 
         _applyFilter();
