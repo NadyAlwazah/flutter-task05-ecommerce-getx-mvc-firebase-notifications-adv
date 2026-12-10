@@ -3,8 +3,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
-
 const int port = 8080;
 const double basePrice = 50.0;
 const double minPrice = 50.0;
@@ -14,13 +12,12 @@ const Duration updateInterval = Duration(seconds: 4);
 final Random _random = Random();
 final Set<WebSocket> _clients = <WebSocket>{};
 
-/// productId -> latest price. Filled by the clients' `init_products` message.
 final Map<String, double> _prices = <String, double>{};
 String _updatedAt = _now();
 
 Future<void> main() async {
   final server = await HttpServer.bind(InternetAddress.anyIPv4, port);
-  debugPrint('WebSocket server running on ws://0.0.0.0:$port');
+  print('WebSocket server running on ws://0.0.0.0:$port');
 
   Timer.periodic(updateInterval, (_) => _updatePrices());
 
@@ -42,12 +39,12 @@ Future<void> _acceptClient(HttpRequest request) async {
     // Drops clients that vanished without closing (Wi-Fi off, app killed).
     socket.pingInterval = const Duration(seconds: 10);
     _clients.add(socket);
-    debugPrint('Client connected (${_clients.length} online)');
+    print('Client connected (${_clients.length} online)');
 
     socket.listen(
       (data) => _handleMessage(socket, data),
       onError: (Object error) {
-        debugPrint('Client error: $error');
+        print('Client error: $error');
         _removeClient(socket);
       },
       onDone: () => _removeClient(socket),
@@ -56,7 +53,7 @@ Future<void> _acceptClient(HttpRequest request) async {
 
     _send(socket, _snapshot());
   } catch (error) {
-    debugPrint('Upgrade failed: $error');
+    print('Upgrade failed: $error');
   }
 }
 
@@ -68,10 +65,10 @@ void _handleMessage(WebSocket socket, dynamic data) {
     for (final id in message['productIds'] as List<dynamic>) {
       _prices.putIfAbsent(id.toString(), () => basePrice);
     }
-    debugPrint('Tracking ${_prices.length} products');
+    print('Tracking ${_prices.length} products');
     _send(socket, _snapshot());
   } catch (error) {
-    debugPrint('Invalid message ignored: $error');
+    print('Invalid message ignored: $error');
   }
 }
 
@@ -84,9 +81,7 @@ void _updatePrices() {
   for (final client in _clients.toList()) {
     _send(client, message);
   }
-  debugPrint(
-    '$_updatedAt  sent ${_prices.length} prices to ${_clients.length}',
-  );
+  print('$_updatedAt  sent ${_prices.length} prices to ${_clients.length}');
 }
 
 double _randomPrice() {
@@ -113,7 +108,7 @@ void _send(WebSocket socket, String message) {
 
 void _removeClient(WebSocket socket) {
   if (_clients.remove(socket)) {
-    debugPrint('Client disconnected (${_clients.length} online)');
+    print('Client disconnected (${_clients.length} online)');
   }
 }
 

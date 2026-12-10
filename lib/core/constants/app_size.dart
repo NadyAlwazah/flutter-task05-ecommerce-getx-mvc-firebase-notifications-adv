@@ -16,6 +16,7 @@ class AppSize {
   static double get icon18 => 18.r;
   static double get icon22 => 22.r;
   static double get icon24 => 24.r;
+  static double get icon90 => 90.sp;
 
   // Radius
   static double get radius15 => 15.r;

@@ -7,4 +7,6 @@ class AppConstants {
   static const String storeCardImage = 'card_image';
 
   static const String productsBucket = 'products';
+
+  static const String isRead = 'isRead';
 }

@@ -225,4 +225,10 @@ class AppStrings {
   static const String connecting = 'Connecting...';
   static const String reconnecting = 'Reconnecting...';
   static const String offline = 'Offline';
+
+  /// Notifications
+  static const String noNotificationsTitle = 'No notifications yet';
+
+  static const String noNotificationsSubtitle =
+      'Upcoming notifications will appear here';
 }

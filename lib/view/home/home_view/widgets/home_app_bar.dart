@@ -11,6 +11,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/widgets/icon_with_badge.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/home_view/widgets/connection_status_icon.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/notifications/controllers/notification_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/custom_svg_icon.dart';
 import 'package:get/get.dart';
 
@@ -49,13 +50,18 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
               ),
             ),
 
-            IconWithBadge(
-              count: 5,
-              child: CustomSvgIcon(
-                asset: AppIcons.notificationSvg,
-                width: AppSize.icon24,
-                height: AppSize.icon24,
-              ),
+            GetX<NotificationController>(
+              builder: (controller) {
+                return IconWithBadge(
+                  count: controller.unreadNotificationsCount,
+                  child: CustomSvgIcon(
+                    onTap: () => Get.toNamed(AppRoutes.kNotifications),
+                    asset: AppIcons.notificationSvg,
+                    width: AppSize.icon24,
+                    height: AppSize.icon24,
+                  ),
+                );
+              },
             ),
 
             AppGap.w24,

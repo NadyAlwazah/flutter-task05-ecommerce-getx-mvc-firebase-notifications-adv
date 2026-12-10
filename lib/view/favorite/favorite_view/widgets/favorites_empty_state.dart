@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_gap.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_size.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/constants/app_strings.dart';
 
 class FavoritesEmptyState extends StatelessWidget {
@@ -12,7 +13,11 @@ class FavoritesEmptyState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.favorite_border_rounded, size: 90.sp, color: Colors.grey),
+          Icon(
+            Icons.favorite_border_rounded,
+            size: AppSize.icon90,
+            color: Colors.grey,
+          ),
           AppGap.h16,
           Text(
             AppStrings.noFavoriteProductsYet,

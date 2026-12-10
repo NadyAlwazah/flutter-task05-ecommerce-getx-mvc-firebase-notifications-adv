@@ -44,23 +44,15 @@ class HomeController extends GetxController with StatusMixin {
   @override
   void onInit() {
     super.onInit();
-
-    //! connectWebSocket();
     getHomeData();
-  }
-
-  @override
-  void onClose() {
-    //! _closeSocket();
-    super.onClose();
   }
 
   // Load Data
   Future<void> getHomeData() async {
     changeStatus(StatusClass.isLoading);
 
-    //! livePrices.clear();
-    //! lastSocketUpdate.value = null;
+    //!
+    priceSocketController.clearPrices();
 
     // نبدأ الطلبين معاً (بالتوازي)
     final categoriesFuture = getCategories();
@@ -86,8 +78,8 @@ class HomeController extends GetxController with StatusMixin {
     ];
     allProducts = productsResult.getOrElse(() => []);
 
-    //! _sendProductIds();
-    priceSocketController.subscribe(allProducts.map((e) => e.id));
+    //!
+    priceSocketController.resetSubscriptions(allProducts.map((e) => e.id));
 
     selectedIndex = 0;
 
@@ -156,7 +148,7 @@ class HomeController extends GetxController with StatusMixin {
           bucket: AppConstants.productsBucket,
           path: product.imagePath,
         );
-        //! livePrices.remove(product.id);
+        //!
         priceSocketController.unsubscribe(product.id);
 
         allProducts.removeWhere((item) => product.id == item.id);

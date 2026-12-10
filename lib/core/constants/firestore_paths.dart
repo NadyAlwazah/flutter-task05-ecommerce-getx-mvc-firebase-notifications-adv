@@ -17,4 +17,10 @@ class FirestorePaths {
 
   static String cartItem(String userId, String productId) =>
       'users/$userId/cart/$productId';
+
+  // Notifications
+  static String notifications(String userId) => 'users/$userId/notifications';
+
+  static String notification(String userId, String notificationId) =>
+      'users/$userId/notifications/$notificationId';
 }

@@ -9,9 +9,11 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/helpful_function/pick_image.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/security/native_security_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_controller/cart_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/notifications/model/notification_item_model.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/image_picker/image_picker_bottom_sheet.dart';
 import 'package:get/get.dart';
@@ -132,15 +134,27 @@ class PaymentController extends GetxController {
     try {
       final authService = Get.find<AuthService>();
       final fcmToken = await authService.getCurrentUserFcmToken();
-      // final fcmToken = await Get.find<NotificationManager>().getLatestToken();
+
       if (fcmToken == null || fcmToken.isEmpty) return;
 
       final userName = authService.currentUser?.displayName ?? 'User';
 
+      const title = AppStrings.orderConfirmedTitle;
+      final body = '$userName, ${AppStrings.orderConfirmedBody}';
+
       await notificationSenderServices.sendNotificationToSelectedToken(
         fcToken: fcmToken,
-        title: AppStrings.orderConfirmedTitle,
-        body: '$userName, ${AppStrings.orderConfirmedBody}',
+        title: title,
+        body: body,
+      );
+
+      await Get.find<NotificationManager>().saveNotification(
+        userId: authService.currentUser!.uid,
+        notification: NotificationItemModel(
+          title: title,
+          body: body,
+          createdAt: DateTime.now(),
+        ),
       );
     } catch (e) {
       log('Order notification failed: $e');

@@ -10,7 +10,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/routes/app_routes.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/product_model.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_loader.dart';
-import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/product_price_text.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/live_product_price.dart';
 import 'package:get/get.dart';
 
 class FavoriteCard extends StatelessWidget {
@@ -92,10 +92,15 @@ class FavoriteCard extends StatelessWidget {
                         ),
                       ),
                       AppGap.w(10),
-                      ProductPriceText(
-                        price: productModel.price,
+
+                      LiveProductPrice(
+                        product: productModel,
                         color: Colors.black,
                       ),
+                      // ProductPriceText(
+                      //   price: productModel.price,
+                      //   color: Colors.black,
+                      // ),
                     ],
                   ),
                 ),

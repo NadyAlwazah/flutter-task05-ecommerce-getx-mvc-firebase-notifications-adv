@@ -10,6 +10,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/supabase_storage_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/signup/data/account_draft_dao.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/auth/welcome/welcome_view/welcome_view.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/notifications/view/notification_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_controller/payment_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/payment/payment_view/payment_view.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/add_product/add_product_controller/add_product_controller.dart';
@@ -151,6 +152,11 @@ class AppPages {
       page: () => const FavoriteView(),
       //! Registered in both Home and Details because Details can be opened directly from notifications.
       binding: FavoritesBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.kNotifications,
+      page: () => const NotificationView(),
     ),
   ];
 }

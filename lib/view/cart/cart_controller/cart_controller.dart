@@ -8,6 +8,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/models/product_model.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/cart/cart_model/cart_item_model.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/home_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/price_socket_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:get/get.dart';
 
@@ -324,15 +325,31 @@ class CartController extends GetxController with StatusMixin {
     update();
   }
 
+  // double get totalPrice {
+  //   final productsController = Get.find<HomeController>();
+
+  //   return cartItems.fold<double>(0, (sum, cartItem) {
+  //     final product = productsController.allProducts.firstWhereOrNull(
+  //       (product) => product.id == cartItem.productId,
+  //     );
+
+  //     return product == null ? sum : sum + (product.price * cartItem.quantity);
+  //   });
+  // }
+
   double get totalPrice {
     final productsController = Get.find<HomeController>();
+    final priceSocket = Get.find<PriceSocketController>();
 
     return cartItems.fold<double>(0, (sum, cartItem) {
       final product = productsController.allProducts.firstWhereOrNull(
         (product) => product.id == cartItem.productId,
       );
 
-      return product == null ? sum : sum + (product.price * cartItem.quantity);
+      if (product == null) return sum;
+
+      final livePrice = priceSocket.priceOf(product.id, product.price);
+      return sum + (livePrice * cartItem.quantity);
     });
   }
 

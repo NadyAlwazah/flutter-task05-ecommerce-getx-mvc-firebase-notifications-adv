@@ -6,6 +6,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/firestore_services.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/storage_service.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/notifications/model/notification_item_model.dart';
 
 class NotificationManager {
   NotificationManager({
@@ -87,5 +88,21 @@ class NotificationManager {
       log('getToken failed: $e');
     }
     return storageService.read<String>(AppKeys.kFcmToken);
+  }
+
+  Future<void> saveNotification({
+    required String userId,
+    required NotificationItemModel notification,
+  }) async {
+    final notificationId = DateTime.now().millisecondsSinceEpoch.toString();
+
+    try {
+      await firestoreServices.setData(
+        path: '${FirestorePaths.user(userId)}/notifications/$notificationId',
+        data: notification.toJson(),
+      );
+    } catch (e) {
+      log('Save notification failed: $e');
+    }
   }
 }

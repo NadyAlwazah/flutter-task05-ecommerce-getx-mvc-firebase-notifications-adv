@@ -7,6 +7,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/home_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/profile_controller.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/home/controllers/price_socket_controller.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/notifications/controllers/notification_controller.dart';
 import 'package:get/get.dart';
 
 class HomeBinding extends Bindings {
@@ -37,6 +38,13 @@ class HomeBinding extends Bindings {
         authService: Get.find<AuthService>(),
       ),
       fenix: true,
+    );
+
+    Get.lazyPut(
+      () => NotificationController(
+        authService: Get.find<AuthService>(),
+        firestoreServices: Get.find<FirestoreServices>(),
+      ),
     );
 
     CartBinding().dependencies();

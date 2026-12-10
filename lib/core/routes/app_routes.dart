@@ -12,4 +12,5 @@ abstract class AppRoutes {
   static const kPayment = '/payment';
   static const kOrderSuccess = '/order_success';
   static const kOrderFailed = '/order_failed';
+  static const kNotifications = '/notifications';
 }

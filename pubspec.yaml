@@ -43,7 +43,7 @@ dependencies:
   dartz: ^0.10.1
   readmore: ^3.0.0
   shared_preferences: ^2.5.5
-  flutter_slidable: ^4.0.3
+  flutter_slidable: ^5.2.0
   lottie: ^3.6.1
   shimmer: ^4.0.0
   modal_progress_hud_nsn: ^0.5.1

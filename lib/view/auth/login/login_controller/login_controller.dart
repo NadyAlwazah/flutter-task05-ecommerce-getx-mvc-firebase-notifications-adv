@@ -9,6 +9,7 @@ import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/cor
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/auth_service.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_manager.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/core/services/notification_service/notification_sender_services.dart';
+import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/view/notifications/model/notification_item_model.dart';
 import 'package:flutter_task05_ecommerce_getx_mvc_firebase_notifications_adv/widgets/app_snackbar.dart';
 import 'package:get/get.dart';
 
@@ -86,18 +87,28 @@ class LoginController extends GetxController with StatusMixin {
     try {
       final fcmToken = await authService.getCurrentUserFcmToken();
 
-      // final fcmToken = await notificationManager.getLatestToken();
-
       if (fcmToken == null || fcmToken.isEmpty) return;
 
       final userName = authService.currentUser?.displayName ?? 'User';
 
+      final title = '${AppStrings.welcome} $userName 👋';
+      final body = '$userName, ${AppStrings.loginCompletedSuccessfully}';
+
       await Get.find<NotificationSenderServices>()
           .sendNotificationToSelectedToken(
             fcToken: fcmToken,
-            title: '${AppStrings.welcome} $userName 👋',
-            body: '$userName, ${AppStrings.loginCompletedSuccessfully}',
+            title: title,
+            body: body,
           );
+
+      await notificationManager.saveNotification(
+        userId: authService.currentUser!.uid,
+        notification: NotificationItemModel(
+          title: title,
+          body: body,
+          createdAt: DateTime.now(),
+        ),
+      );
     } catch (e) {
       log('Welcome notification failed: $e');
     }

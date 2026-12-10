@@ -87,9 +87,12 @@ class PriceSocketController extends GetxController {
     if (!value && status.value == SocketStatus.reconnecting) disconnect();
   }
 
-  /// Safe to call before the socket is open: ids are resent on every connect.
-  void subscribe(Iterable<String> productIds) {
-    _productIds.addAll(productIds);
+  /// Replaces the whole subscription set (used after a full data reload).
+  void resetSubscriptions(Iterable<String> productIds) {
+    _productIds
+      ..clear()
+      ..addAll(productIds);
+    prices.removeWhere((id, _) => !_productIds.contains(id));
     _sendProductIds();
   }
 
@@ -131,8 +134,10 @@ class PriceSocketController extends GetxController {
       lastUpdate.value = updatedAt;
     } on FormatException {
       // A malformed message must not break the live connection.
+      debugPrint('PriceSocket: malformed message ignored: $e');
     } on TypeError {
       // Same for a message with unexpected field types.
+      debugPrint('PriceSocket: unexpected message shape ignored: $e');
     }
   }
 
@@ -177,5 +182,10 @@ class PriceSocketController extends GetxController {
     _productIds.remove(productId);
     prices.remove(productId);
     _sendProductIds();
+  }
+
+  void clearPrices() {
+    prices.clear();
+    lastUpdate.value = null;
   }
 }
